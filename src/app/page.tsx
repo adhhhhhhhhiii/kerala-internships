@@ -1,13 +1,19 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createAnonClient } from "@/lib/supabase/anon";
 import { SearchBar } from "@/components/internship/SearchBar";
 import { InternshipCard } from "@/components/internship/InternshipCard";
 import type { InternshipWithCompany } from "@/lib/types";
 
 export const metadata = { title: "Kerala Internships" };
 
+// Public landing data, readable by the anon role through RLS. Re-render
+// at most every 60s and serve from Vercel's edge cache in between —
+// visitors get the page from a server near them instead of a fresh
+// render per request.
+export const revalidate = 60;
+
 export default async function HomePage() {
-  const supabase = await createClient();
+  const supabase = createAnonClient();
   const { data } = await supabase
     .from("internships")
     .select("*, companies!inner(id, name, district, tech_park, status)")
