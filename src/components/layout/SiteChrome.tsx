@@ -1,17 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Header } from "./Header";
 import type { ReactNode } from "react";
 
 /**
- * The site chrome (header + footer). Hidden only on "/login" so the
- * sign-in wall can use the full screen without a navbar.
+ * The site chrome (header + footer) — shown on every route. The auth
+ * screens are narrow centred cards, so they read fine inside it.
  */
 export function SiteChrome({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  if (pathname === "/login") return <>{children}</>;
   return (
     <>
       <Header />

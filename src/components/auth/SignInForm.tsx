@@ -3,27 +3,8 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { signIn, signInWithGoogle } from "@/actions/auth";
+import { FormMessage } from "@/components/ui/FormMessage";
 import type { ActionState } from "@/lib/types";
-
-/** Renders the error/success line returned by a server action. */
-function Message({ state }: { state: ActionState }) {
-  if (!state) return null;
-  if (state.error) {
-    return (
-      <p className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
-        {state.error}
-      </p>
-    );
-  }
-  if (state.success) {
-    return (
-      <p className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
-        {state.success}
-      </p>
-    );
-  }
-  return null;
-}
 
 /** The four-colour Google "G". Decorative — the label carries meaning. */
 function GoogleGlyph() {
@@ -61,8 +42,8 @@ function GoogleSignIn() {
 
   return (
     <form action={action} className="space-y-3">
-      <Message state={state} />
-      <button type="submit" disabled={pending} className="btn-dark-secondary w-full">
+      <FormMessage state={state} />
+      <button type="submit" disabled={pending} className="btn-secondary w-full">
         <GoogleGlyph />
         <span>{pending ? "Redirecting to Google…" : "Continue with Google"}</span>
       </button>
@@ -74,16 +55,20 @@ function GoogleSignIn() {
 function OrDivider() {
   return (
     <div className="my-4 flex items-center gap-3" aria-hidden="true">
-      <span className="h-px flex-1 bg-white/10" />
-      <span className="text-xs font-medium uppercase tracking-wide text-slate-500">
+      <span className="h-px flex-1 bg-line" />
+      <span className="text-xs font-medium uppercase tracking-wide text-ink-subtle">
         or
       </span>
-      <span className="h-px flex-1 bg-white/10" />
+      <span className="h-px flex-1 bg-line" />
     </div>
   );
 }
 
-export function SignInForm() {
+/**
+ * Email/password sign-in, styled like the other auth forms: light card,
+ * `.label` / `.input` / `.btn-primary` from the design system.
+ */
+export function SignInForm({ error }: { error?: string }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(
     signIn,
     {},
@@ -91,11 +76,17 @@ export function SignInForm() {
 
   return (
     <>
+      {error ? (
+        <p className="mb-4 rounded-md border border-danger-tint bg-danger-tint px-3 py-2 text-sm text-danger-ink">
+          {error}
+        </p>
+      ) : null}
+
       <form action={action} className="space-y-4">
-        <Message state={state} />
+        <FormMessage state={state} />
 
         <div>
-          <label htmlFor="email" className="label-dark">
+          <label htmlFor="email" className="label">
             Email
           </label>
           <input
@@ -104,19 +95,19 @@ export function SignInForm() {
             type="email"
             required
             autoComplete="email"
-            className="input-dark"
+            className="input"
             placeholder="you@example.com"
           />
         </div>
 
         <div>
           <div className="flex items-baseline justify-between">
-            <label htmlFor="password" className="label-dark">
+            <label htmlFor="password" className="label">
               Password
             </label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-indigo-300 hover:underline"
+              className="text-xs font-medium text-accent underline-offset-4 hover:underline"
             >
               Forgot password?
             </Link>
@@ -127,12 +118,12 @@ export function SignInForm() {
             type="password"
             required
             autoComplete="current-password"
-            className="input-dark"
+            className="input"
             placeholder="••••••••"
           />
         </div>
 
-        <button type="submit" disabled={pending} className="btn-dark w-full">
+        <button type="submit" disabled={pending} className="btn-primary w-full">
           {pending ? "Signing in…" : "Log in"}
         </button>
       </form>
@@ -140,11 +131,11 @@ export function SignInForm() {
       <OrDivider />
       <GoogleSignIn />
 
-      <p className="mt-4 text-center text-sm text-slate-400">
+      <p className="mt-4 text-center text-sm text-ink-muted">
         No account yet?{" "}
         <Link
           href="/signup"
-          className="font-medium text-indigo-300 hover:underline"
+          className="font-medium text-accent underline-offset-4 hover:underline"
         >
           Sign up
         </Link>
