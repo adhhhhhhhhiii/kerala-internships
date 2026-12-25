@@ -51,3 +51,81 @@ body {
     @apply mt-1 text-sm text-rose-600;
   }
 }
+
+/* ---------- Higgsfield-style sign-in wall ---------- */
+
+.font-display {
+  font-family: var(--font-archivo, "Archivo"), "Archivo Fallback", ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.orb-1 {
+  top: -8%;
+  left: -8%;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.5), transparent 65%);
+  animation: orb-drift-1 18s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  top: 8%;
+  right: -12%;
+  width: 40vmax;
+  height: 40vmax;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.35), transparent 65%);
+  animation: orb-drift-2 22s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  bottom: -18%;
+  left: 32%;
+  width: 34vmax;
+  height: 34vmax;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent 65%);
+  animation: orb-drift-1 26s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes orb-drift-1 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(4vw, 3vh);
+  }
+}
+
+@keyframes orb-drift-2 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-5vw, -4vh);
+  }
+}
+
+@layer utilities {
+  .input-dark {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40;
+  }
+
+  .label-dark {
+    @apply mb-1 block text-sm font-medium text-slate-300;
+  }
+
+  .btn-dark {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-60 bg-indigo-600 text-white shadow-sm hover:bg-indigo-500 focus:ring-indigo-400;
+  }
+
+  .btn-dark-secondary {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-white/30 disabled:cursor-not-allowed disabled:opacity-60 border border-white/15 bg-white/5 text-slate-100 hover:bg-white/10 focus:ring-white/20;
+  }
+}

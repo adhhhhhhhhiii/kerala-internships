@@ -3,7 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Archivo, Figtree } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -37,12 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col text-slate-900">
         <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(900px_420px_at_10%_-10%,rgba(199,210,254,0.55),transparent_60%),radial-gradient(700px_360px_at_90%_0%,rgba(165,243,252,0.35),transparent_55%)]" />
-        <Header />
-        <main className="flex flex-1 flex-col">{children}</main>
-        <footer className="border-t border-indigo-100/80 bg-white/70 py-8 text-center text-sm text-slate-500 backdrop-blur">
-          <span className="font-semibold text-slate-700">Kerala Internships</span> - a
-          smart internship platform for Kerala. Built with care.
-        </footer>
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

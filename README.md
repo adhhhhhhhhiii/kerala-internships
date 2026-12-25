@@ -138,7 +138,7 @@ account. It's free — no billing account, no credit card.
 
 **Without `supabase/.env`** the provider stays unconfigured: the button renders
 but the redirect fails at Google. Delete `GoogleButton` from
-`src/components/auth/{LoginForm,SignupForm}.tsx` if you don't want it.
+`src/components/auth/SignupForm.tsx` if you don't want it.
 
 **On the deployed app** the redirect URI changes to your real domain
 (`https://<your-domain>/auth/v1/callback`), and `auth.site_url` /
@@ -193,7 +193,7 @@ npm run seed:local     # demo@company.com, admin@kerala.test, student@kerala.tes
 # run seed-demo.sql + seed-admin.sql (email admin@kerala.test) via SQL Editor,
 # or see "Seed data" above
 npm run dev            # in another terminal
-npm run test:smoke     # 35 checks: rendering, filters, 404s, role guards,
+npm run test:smoke     # 36 checks: rendering, filters, 404s, role guards,
                        # applicant flows (name, closed posts, applied state)
 ```
 
@@ -204,9 +204,10 @@ npm run test:smoke     # 35 checks: rendering, filters, 404s, role guards,
 ```
 src/
 ├── app/
-│   ├── page.tsx                  # home: hero + search + latest posts
+│   ├── page.tsx                  # landing: sign-in wall (signed out) / latest posts (signed in)
+│   ├── login/                    # sign-in wall (same as the landing when signed out)
 │   ├── (public)/                 # internships/[id], companies/[id]
-│   ├── (auth)/                   # login, signup, forgot-password, reset-password, choose-role
+│   ├── (auth)/                   # signup, forgot-password, reset-password, choose-role
 │   ├── (student)/                # profile, profile/edit, applications
 │   ├── (company)/                # company dashboard, posts, applicants
 │   ├── (admin)/                  # admin

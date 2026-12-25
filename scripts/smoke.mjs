@@ -123,10 +123,17 @@ console.log("\nSmoke test against", BASE, "\n");
 
 // ---------- public browsing ----------
 console.log("Public pages");
-await check("home renders hero + latest internship cards", async () => {
+await check("home renders the sign-in wall", async () => {
   const r = await get("/");
   assert(r.status === 200, `status ${r.status}`);
-  assert(r.body.includes("Find your next IT internship"), "no hero copy");
+  assert(r.body.includes("Continue with Google"), "Google button missing on /");
+  assert(r.body.includes("Find your next"), "no headline copy");
+  assert(r.body.includes("Sign up"), "signup link missing");
+});
+
+await check("signed-in home renders latest internship cards", async () => {
+  const r = await get("/", studentCookie);
+  assert(r.status === 200, `status ${r.status}`);
   assert(r.body.includes("/internships/"), "no internship card");
   assert(r.body.includes("stipend") || r.body.includes("₹"), "payment not shown");
 });
