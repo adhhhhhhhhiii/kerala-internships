@@ -1,19 +1,13 @@
-﻿import Link from "next/link";
-
-/** Centred card shell for /login and /signup. */
+﻿/** Wraps the auth screens (login/signup/...) in a centred, narrow card. */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-1 items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md">
-        <Link
-          href="/"
-          className="mb-4 block text-center text-lg font-extrabold tracking-tight text-indigo-600"
-        >
-          Kerala<span className="text-zinc-900">Internships</span>
-        </Link>
-        <div className="card p-6">{children}</div>
+    <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-10 sm:py-14">
+      <div className="mb-6 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">Welcome</p>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Kerala Internships</h1>
+        <p className="mt-1 text-sm text-slate-600">Sign in or create an account to continue.</p>
       </div>
+      <div className="card p-6 sm:p-7">{children}</div>
     </div>
   );
 }
-

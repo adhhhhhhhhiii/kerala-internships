@@ -24,7 +24,7 @@ export default async function ProfileEditPage() {
       >
         â† Back to profile
       </Link>
-      <h1 className="mb-4 mt-2 text-xl font-bold text-zinc-900">
+      <h1 className="mb-4 mt-2 text-xl font-bold text-slate-900">
         Edit profile
       </h1>
       <div className="card p-5">

@@ -19,10 +19,10 @@ export default async function ResetPasswordPage() {
   if (!user) {
     return (
       <>
-        <h1 className="mb-1 text-xl font-bold text-zinc-900">
+        <h1 className="mb-1 text-xl font-bold text-slate-900">
           This link has expired
         </h1>
-        <p className="mb-5 text-sm text-zinc-600">
+        <p className="mb-5 text-sm text-slate-600">
           Reset links are single-use and short-lived. Request a fresh one and
           open it right away.
         </p>
@@ -35,10 +35,10 @@ export default async function ResetPasswordPage() {
 
   return (
     <>
-      <h1 className="mb-1 text-xl font-bold text-zinc-900">
+      <h1 className="mb-1 text-xl font-bold text-slate-900">
         Choose a new password
       </h1>
-      <p className="mb-5 text-sm text-zinc-600">
+      <p className="mb-5 text-sm text-slate-600">
         Signed in as {user.email} — pick a password you haven&apos;t used here
         before.
       </p>

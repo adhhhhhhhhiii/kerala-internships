@@ -51,7 +51,7 @@ export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
 
 /** Tailwind classes per application status (StatusBadge). */
 export const APPLICATION_STATUS_BADGES: Record<ApplicationStatus, string> = {
-  applied: "bg-slate-100 text-zinc-700",
+  applied: "bg-slate-100 text-slate-700",
   shortlisted: "bg-amber-100 text-amber-800",
   rejected: "bg-red-100 text-red-700",
   selected: "bg-green-100 text-green-800",

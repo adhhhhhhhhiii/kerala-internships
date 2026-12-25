@@ -23,9 +23,9 @@ export function ChooseRoleForm({ fullName }: { fullName: string }) {
     <form action={action} className="space-y-4">
       <FormMessage state={state} />
 
-      <p className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-600">
+      <p className="rounded-md border border-slate-200/80 bg-slate-50 px-3 py-2 text-sm text-slate-600">
         Signed in as{" "}
-        <span className="font-medium text-zinc-900">{fullName}</span>
+        <span className="font-medium text-slate-900">{fullName}</span>
       </p>
 
       <RolePicker value={role} onChange={setRole} />

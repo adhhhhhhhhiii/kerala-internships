@@ -47,7 +47,7 @@ export default function InternshipsPage({
 }) {
   return (
     <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
-      <h1 className="mb-4 text-xl font-bold text-zinc-900">
+      <h1 className="mb-4 text-xl font-bold text-slate-900">
         Browse internships
       </h1>
       <Suspense fallback={<ResultsSkeleton />}>
@@ -150,7 +150,7 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
           <SearchBar initialQuery={values.q} />
         </div>
 
-        <p className="mb-3 text-sm text-zinc-600">
+        <p className="mb-3 text-sm text-slate-600">
           {total === 1
             ? "1 internship found"
             : items.length === 0
@@ -159,8 +159,8 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
         </p>
 
         {items.length === 0 ? (
-          <div className="card p-8 text-center text-sm text-zinc-600">
-            <p className="font-medium text-zinc-800">
+          <div className="card p-8 text-center text-sm text-slate-600">
+            <p className="font-medium text-slate-800">
               {page > 1 && total > 0 ? "No posts on this page" : "No matches"}
             </p>
             <p className="mt-1">
@@ -197,9 +197,9 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 â† Previous
               </Link>
             ) : (
-              <span className="text-zinc-400">â† Previous</span>
+              <span className="text-slate-400">â† Previous</span>
             )}
-            <span className="text-zinc-600">
+            <span className="text-slate-600">
               Page {page} of {totalPages}
             </span>
             {page < totalPages ? (
@@ -210,7 +210,7 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 Next â†’
               </Link>
             ) : (
-              <span className="text-zinc-400">Next â†’</span>
+              <span className="text-slate-400">Next â†’</span>
             )}
           </nav>
         )}

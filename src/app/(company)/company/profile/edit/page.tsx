@@ -28,7 +28,7 @@ export default async function EditCompanyPage() {
       >
         â† Back to dashboard
       </Link>
-      <h1 className="mb-4 mt-2 text-xl font-bold text-zinc-900">
+      <h1 className="mb-4 mt-2 text-xl font-bold text-slate-900">
         Edit company profile
       </h1>
       <div className="card p-5">

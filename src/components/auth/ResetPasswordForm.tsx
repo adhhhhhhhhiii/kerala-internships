@@ -54,7 +54,7 @@ export function ResetPasswordForm() {
         {pending ? "Savingâ€¦" : "Set new password"}
       </button>
 
-      <p className="text-center text-sm text-zinc-600">
+      <p className="text-center text-sm text-slate-600">
         <Link href="/login" className="font-medium text-indigo-600 hover:underline">
           Back to log in
         </Link>

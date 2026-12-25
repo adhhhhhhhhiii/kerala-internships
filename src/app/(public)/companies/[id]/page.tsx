@@ -46,10 +46,10 @@ export default async function CompanyPage({
       <header className="card p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-extrabold text-zinc-900">
+            <h1 className="text-2xl font-extrabold text-slate-900">
               {company.name}
             </h1>
-            <p className="mt-1 text-sm text-zinc-600">
+            <p className="mt-1 text-sm text-slate-600">
               {company.district}
               {company.tech_park ? ` · ${company.tech_park}` : ""} · Joined{" "}
               {formatDate(company.created_at)}
@@ -76,7 +76,7 @@ export default async function CompanyPage({
           </a>
         )}
 
-        <p className="mt-3 text-sm leading-6 whitespace-pre-line text-zinc-800">
+        <p className="mt-3 text-sm leading-6 whitespace-pre-line text-slate-800">
           {company.description}
         </p>
 
@@ -95,7 +95,7 @@ export default async function CompanyPage({
         )}
       </header>
 
-      <h2 className="mb-3 mt-6 text-lg font-bold text-zinc-900">
+      <h2 className="mb-3 mt-6 text-lg font-bold text-slate-900">
         {isOwner
           ? openCount === posts.length
             ? `${posts.length} open post${posts.length === 1 ? "" : "s"}`
@@ -104,7 +104,7 @@ export default async function CompanyPage({
       </h2>
 
       {posts.length === 0 ? (
-        <div className="card p-6 text-center text-sm text-zinc-600">
+        <div className="card p-6 text-center text-sm text-slate-600">
           No {isOwner ? "" : "open "}internships posted yet.
         </div>
       ) : (

@@ -34,7 +34,7 @@ export function RolePicker({
               "cursor-pointer rounded-md border p-3 text-center text-sm transition-colors",
               value === option.value
                 ? "border-indigo-500 bg-indigo-50 font-semibold text-indigo-800"
-                : "border-zinc-300 bg-white text-zinc-600 hover:border-zinc-400",
+                : "border-slate-300 bg-white text-slate-600 hover:border-zinc-400",
             )}
           >
             <input
@@ -46,7 +46,7 @@ export function RolePicker({
               className="sr-only"
             />
             <span className="block">{option.label}</span>
-            <span className="block text-xs font-normal text-zinc-500">
+            <span className="block text-xs font-normal text-slate-500">
               {option.hint}
             </span>
           </label>

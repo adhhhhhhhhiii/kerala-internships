@@ -25,10 +25,10 @@ export default async function NewInternshipPage() {
       >
         â† Back to dashboard
       </Link>
-      <h1 className="mb-1 mt-2 text-xl font-bold text-zinc-900">
+      <h1 className="mb-1 mt-2 text-xl font-bold text-slate-900">
         New internship post
       </h1>
-      <p className="mb-4 text-sm text-zinc-600">
+      <p className="mb-4 text-sm text-slate-600">
         Posts from unapproved companies stay hidden until an admin approves
         your profile.
       </p>

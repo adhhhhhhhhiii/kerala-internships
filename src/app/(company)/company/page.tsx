@@ -26,10 +26,10 @@ export default async function CompanyDashboardPage() {
     return (
       <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
         <div className="card p-8 text-center">
-          <h1 className="text-xl font-bold text-zinc-900">
+          <h1 className="text-xl font-bold text-slate-900">
             Create your company profile
           </h1>
-          <p className="mx-auto mt-2 max-w-md text-sm text-zinc-600">
+          <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
             Tell students who you are. Our team reviews every company before
             its posts go public â€” usually within a day.
           </p>
@@ -53,7 +53,7 @@ export default async function CompanyDashboardPage() {
     <div className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-zinc-900">{company.name}</h1>
+          <h1 className="text-xl font-bold text-slate-900">{company.name}</h1>
           <span
             className={cn(
               "badge mt-1",
@@ -91,12 +91,12 @@ export default async function CompanyDashboardPage() {
       )}
 
       {/* Posts */}
-      <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-zinc-500">
+      <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">
         Your posts ({rows.length})
       </h2>
 
       {rows.length === 0 ? (
-        <div className="card p-8 text-center text-sm text-zinc-600">
+        <div className="card p-8 text-center text-sm text-slate-600">
           No posts yet. Create your first internship to start receiving
           applications.
         </div>
@@ -109,7 +109,7 @@ export default async function CompanyDashboardPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/internships/${post.id}`}
-                      className="font-semibold text-zinc-900 hover:text-indigo-600 hover:underline"
+                      className="font-semibold text-slate-900 hover:text-indigo-600 hover:underline"
                     >
                       {post.title}
                     </Link>
@@ -118,13 +118,13 @@ export default async function CompanyDashboardPage() {
                         "badge",
                         post.status === "open"
                           ? "bg-green-100 text-green-800"
-                          : "bg-zinc-200 text-zinc-600",
+                          : "bg-slate-200 text-slate-600",
                       )}
                     >
                       {post.status === "open" ? "Open" : "Closed"}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-zinc-600">
+                  <p className="mt-1 text-sm text-slate-600">
                     {post.district}
                     {post.tech_park ? ` Â· ${post.tech_park}` : ""} Â·{" "}
                     {MODE_LABELS[post.mode]} Â· {formatDuration(post.duration_weeks)}{" "}

@@ -12,8 +12,8 @@ export default async function LoginPage({
 
   return (
     <>
-      <h1 className="mb-1 text-xl font-bold text-zinc-900">Welcome back</h1>
-      <p className="mb-5 text-sm text-zinc-600">
+      <h1 className="mb-1 text-xl font-bold text-slate-900">Welcome back</h1>
+      <p className="mb-5 text-sm text-slate-600">
         Log in to continue your search.
       </p>
       {error && (

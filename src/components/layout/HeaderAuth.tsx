@@ -35,7 +35,7 @@ export function HeaderAuth() {
 
   return (
     <>
-      <nav className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-zinc-600">
+      <nav className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-slate-600">
         <Link href="/internships" className="hover:text-indigo-600">
           Browse
         </Link>
@@ -68,7 +68,7 @@ export function HeaderAuth() {
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-600">
                 {initials(profile.full_name)}
               </span>
-              <span className="max-w-[10rem] truncate font-medium text-zinc-700">
+              <span className="max-w-[10rem] truncate font-medium text-slate-700">
                 {profile.full_name}
               </span>
             </span>

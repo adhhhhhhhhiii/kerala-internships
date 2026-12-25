@@ -78,7 +78,7 @@ export function SignupForm() {
       <OrDivider />
       <GoogleButton />
 
-      <p className="mt-4 text-center text-sm text-zinc-600">
+      <p className="mt-4 text-center text-sm text-slate-600">
         Already registered?{" "}
         <Link href="/login" className="font-medium text-indigo-600 hover:underline">
           Log in

@@ -84,15 +84,15 @@ export default async function ApplicantsPage({
         ← Back to dashboard
       </Link>
       <div className="mb-4 mt-2">
-        <h1 className="text-xl font-bold text-zinc-900">Applicants</h1>
-        <p className="text-sm text-zinc-600">
+        <h1 className="text-xl font-bold text-slate-900">Applicants</h1>
+        <p className="text-sm text-slate-600">
           {company.name} · {total} application{total === 1 ? "" : "s"} across{" "}
           {rows.length} post{rows.length === 1 ? "" : "s"}
         </p>
       </div>
 
       {rows.length === 0 && (
-        <div className="card p-8 text-center text-sm text-zinc-600">
+        <div className="card p-8 text-center text-sm text-slate-600">
           {postFilter ? (
             <>
               No posts match this filter.{" "}
@@ -113,14 +113,14 @@ export default async function ApplicantsPage({
         {rows.map((post) => (
           <section key={post.id}>
             <div className="mb-2 flex items-center gap-2">
-              <h2 className="font-semibold text-zinc-900">{post.title}</h2>
-              <span className="text-xs text-zinc-500">
+              <h2 className="font-semibold text-slate-900">{post.title}</h2>
+              <span className="text-xs text-slate-500">
                 {post.status === "open" ? "Open" : "Closed"}
               </span>
             </div>
 
             {post.applications.length === 0 ? (
-              <div className="card p-4 text-sm text-zinc-600">
+              <div className="card p-4 text-sm text-slate-600">
                 No applications yet.
               </div>
             ) : (
@@ -133,12 +133,12 @@ export default async function ApplicantsPage({
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-semibold text-zinc-900">
+                            <span className="font-semibold text-slate-900">
                               {student?.profiles?.full_name ?? "Student"}
                             </span>
                             <StatusBadge status={app.status} />
                           </div>
-                          <p className="mt-1 text-sm text-zinc-600">
+                          <p className="mt-1 text-sm text-slate-600">
                             {[
                               student?.college,
                               student?.course,
@@ -151,7 +151,7 @@ export default async function ApplicantsPage({
                               .join(" · ") || "No education details added"}
                           </p>
                           {student?.bio && (
-                            <p className="mt-1 line-clamp-2 text-sm text-zinc-500">
+                            <p className="mt-1 line-clamp-2 text-sm text-slate-500">
                               {student.bio}
                             </p>
                           )}
@@ -160,14 +160,14 @@ export default async function ApplicantsPage({
                               {skills.map((skill) => (
                                 <span
                                   key={skill}
-                                  className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-zinc-600"
+                                  className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600"
                                 >
                                   {skill}
                                 </span>
                               ))}
                             </div>
                           )}
-                          <p className="mt-2 text-xs text-zinc-500">
+                          <p className="mt-2 text-xs text-slate-500">
                             Applied {formatDate(app.created_at)} · Resume:{" "}
                             {app.resume_name}
                           </p>

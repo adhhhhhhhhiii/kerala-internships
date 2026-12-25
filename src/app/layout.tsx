@@ -1,7 +1,4 @@
 ﻿import type { Metadata } from "next";
-// Geist ships with the `geist` package (next/font/local under the hood),
-// so fonts are self-hosted - no fonts.googleapis.com roundtrip at build
-// or render time.
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
@@ -22,7 +19,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col text-slate-900">
+        <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(900px_420px_at_10%_-10%,rgba(199,210,254,0.55),transparent_60%),radial-gradient(700px_360px_at_90%_0%,rgba(165,243,252,0.35),transparent_55%)]" />
         <Header />
         <main className="flex flex-1 flex-col">{children}</main>
         <footer className="border-t border-indigo-100/80 bg-white/70 py-8 text-center text-sm text-slate-500 backdrop-blur">
