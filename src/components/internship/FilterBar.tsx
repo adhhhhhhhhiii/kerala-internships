@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -28,7 +28,7 @@ export interface FilterValues {
 
 /**
  * The filter rail. A plain GET form: submitting navigates to
- * /internships?district=…&mode=… so the URL is shareable and works
+ * /internships?district=â€¦&mode=â€¦ so the URL is shareable and works
  * without JavaScript. Only the district -> tech park dependency needs
  * client state.
  */
@@ -60,7 +60,7 @@ export function FilterBar({ values }: { values: FilterValues }) {
           type="search"
           name="q"
           defaultValue={values.q ?? ""}
-          placeholder="React, marketing, API…"
+          placeholder="React, marketing, APIâ€¦"
           className="input"
         />
       </div>
@@ -188,7 +188,7 @@ export function FilterBar({ values }: { values: FilterValues }) {
           Apply filters
         </button>
         {hasFilters && (
-          <Link href="/internships" className="text-sm font-medium text-blue-700 hover:underline">
+          <Link href="/internships" className="text-sm font-medium text-indigo-600 hover:underline">
             Clear
           </Link>
         )}
@@ -196,3 +196,4 @@ export function FilterBar({ values }: { values: FilterValues }) {
     </form>
   );
 }
+

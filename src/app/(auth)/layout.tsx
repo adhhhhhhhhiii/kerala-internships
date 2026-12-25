@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 /** Centred card shell for /login and /signup. */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
@@ -7,7 +7,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="w-full max-w-md">
         <Link
           href="/"
-          className="mb-4 block text-center text-lg font-extrabold tracking-tight text-blue-700"
+          className="mb-4 block text-center text-lg font-extrabold tracking-tight text-indigo-600"
         >
           Kerala<span className="text-zinc-900">Internships</span>
         </Link>
@@ -16,3 +16,4 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     </div>
   );
 }
+

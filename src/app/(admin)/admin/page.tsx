@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth";
 import { CompanyDecision } from "@/components/admin/CompanyDecision";
@@ -30,9 +30,9 @@ export default async function AdminPage() {
         Only approved companies have public posts.{" "}
         <Link
           href="/internships"
-          className="font-medium text-blue-700 hover:underline"
+          className="font-medium text-indigo-600 hover:underline"
         >
-          See the public board →
+          See the public board â†’
         </Link>
       </p>
 
@@ -44,7 +44,7 @@ export default async function AdminPage() {
 
         {pending.length === 0 ? (
           <div className="card p-6 text-center text-sm text-zinc-600">
-            Nothing waiting for review. 🎉
+            Nothing waiting for review. ðŸŽ‰
           </div>
         ) : (
           <ul className="space-y-3">
@@ -67,7 +67,7 @@ export default async function AdminPage() {
                     </div>
                     <p className="mt-1 text-sm text-zinc-600">
                       {company.district}
-                      {company.tech_park ? ` · ${company.tech_park}` : ""} ·
+                      {company.tech_park ? ` Â· ${company.tech_park}` : ""} Â·
                       registered {formatDate(company.created_at)}
                     </p>
                     {company.website && (
@@ -75,9 +75,9 @@ export default async function AdminPage() {
                         href={company.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 block text-sm font-medium text-blue-700 hover:underline"
+                        className="mt-1 block text-sm font-medium text-indigo-600 hover:underline"
                       >
-                        {company.website.replace(/^https?:\/\//, "")} ↗
+                        {company.website.replace(/^https?:\/\//, "")} â†—
                       </a>
                     )}
                     <p className="mt-2 line-clamp-3 text-sm text-zinc-700">
@@ -149,3 +149,4 @@ export default async function AdminPage() {
     </div>
   );
 }
+

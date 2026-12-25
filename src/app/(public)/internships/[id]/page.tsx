@@ -64,7 +64,7 @@ export default async function InternshipDetailPage({
     <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
       <Link
         href="/internships"
-        className="text-sm font-medium text-blue-700 hover:underline"
+        className="text-sm font-medium text-indigo-600 hover:underline"
       >
         ← Back to results
       </Link>
@@ -76,7 +76,7 @@ export default async function InternshipDetailPage({
             <p className="text-sm font-medium text-zinc-500">
               <Link
                 href={`/companies/${item.companies.id}`}
-                className="hover:text-blue-700 hover:underline"
+                className="hover:text-indigo-600 hover:underline"
               >
                 {item.companies.name}
               </Link>
@@ -168,7 +168,7 @@ export default async function InternshipDetailPage({
             <div className="mt-3 flex flex-wrap gap-4 text-sm">
               <Link
                 href={`/companies/${item.companies.id}`}
-                className="font-semibold text-blue-700 hover:underline"
+                className="font-semibold text-indigo-600 hover:underline"
               >
                 Company page →
               </Link>
@@ -177,7 +177,7 @@ export default async function InternshipDetailPage({
                   href={item.companies.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-blue-700 hover:underline"
+                  className="font-semibold text-indigo-600 hover:underline"
                 >
                   Visit website ↗
                 </a>
@@ -252,7 +252,7 @@ export default async function InternshipDetailPage({
                 </Link>
                 <p className="text-center text-xs text-zinc-500">
                   New here?{" "}
-                  <Link href="/signup" className="font-medium text-blue-700">
+                  <Link href="/signup" className="font-medium text-indigo-600">
                     Sign up
                   </Link>
                 </p>

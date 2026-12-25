@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
@@ -6,42 +6,41 @@
 }
 
 body {
-  background-color: #f4f4f5; /* zinc-100, Indeed-style light canvas */
-  color: #18181b; /* zinc-900 */
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #e0e7ff 0%, transparent 60%),
+    radial-gradient(900px 400px at 90% 0%, #cffafe 0%, transparent 55%),
+    #f7f8fc;
+  color: #0f172a;
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-/* ---------------------------------------------------------------- */
-/* Shared component classes — one place to keep forms looking alike  */
-/* ---------------------------------------------------------------- */
-
 @layer components {
   .card {
-    @apply rounded-lg border border-zinc-200 bg-white shadow-sm;
+    @apply rounded-2xl border border-indigo-100/80 bg-white/90 shadow-sm backdrop-blur;
   }
 
   .label {
-    @apply mb-1 block text-sm font-medium text-zinc-700;
+    @apply mb-1 block text-sm font-medium text-slate-700;
   }
 
   .input {
-    @apply w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 disabled:bg-zinc-100;
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60 bg-blue-700 text-white hover:bg-blue-800 focus:ring-blue-600;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60 bg-indigo-600 text-white shadow-sm shadow-indigo-200 hover:bg-indigo-700 hover:shadow-md focus:ring-indigo-500;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60 border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50 focus:ring-zinc-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60 border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 focus:ring-slate-300;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60 bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60 bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500;
   }
 
   .badge {
@@ -49,6 +48,6 @@ body {
   }
 
   .field-error {
-    @apply mt-1 text-sm text-red-600;
+    @apply mt-1 text-sm text-rose-600;
   }
 }

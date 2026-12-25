@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useActionState } from "react";
@@ -40,7 +40,7 @@ export function LoginForm() {
           </label>
           <Link
             href="/forgot-password"
-            className="text-xs font-medium text-blue-700 hover:underline"
+            className="text-xs font-medium text-indigo-600 hover:underline"
           >
             Forgot password?
           </Link>
@@ -52,12 +52,12 @@ export function LoginForm() {
           required
           autoComplete="current-password"
           className="input"
-          placeholder="••••••••"
+          placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
         />
       </div>
 
       <button type="submit" disabled={pending} className="btn-primary w-full">
-        {pending ? "Signing in…" : "Log in"}
+        {pending ? "Signing inâ€¦" : "Log in"}
       </button>
       </form>
 
@@ -66,10 +66,11 @@ export function LoginForm() {
 
       <p className="mt-4 text-center text-sm text-zinc-600">
         No account yet?{" "}
-        <Link href="/signup" className="font-medium text-blue-700 hover:underline">
+        <Link href="/signup" className="font-medium text-indigo-600 hover:underline">
           Sign up
         </Link>
       </p>
     </>
   );
 }
+

@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+﻿import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { SearchBar } from "@/components/internship/SearchBar";
@@ -36,7 +36,7 @@ function hrefForPage(page: number, values: FilterValues): string {
 
 /**
  * The page itself never awaits, so the shell (heading + skeleton) is
- * sent immediately. The query streams in behind an inner Suspense —
+ * sent immediately. The query streams in behind an inner Suspense â€”
  * and because there is NO segment-level loading.tsx, sibling routes
  * like /internships/[id] block and can return a real 404 status.
  */
@@ -60,10 +60,10 @@ export default function InternshipsPage({
 function ResultsSkeleton() {
   return (
     <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-      <div className="card h-96 animate-pulse bg-zinc-100" />
+      <div className="card h-96 animate-pulse bg-slate-100" />
       <div className="grid gap-3 sm:grid-cols-2">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="card h-40 animate-pulse bg-zinc-100" />
+          <div key={i} className="card h-40 animate-pulse bg-slate-100" />
         ))}
       </div>
     </div>
@@ -167,7 +167,7 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
               {page > 1 && total > 0 ? (
                 <Link
                   href={hrefForPage(totalPages, values)}
-                  className="font-medium text-blue-700 hover:underline"
+                  className="font-medium text-indigo-600 hover:underline"
                 >
                   Go to page {totalPages}
                 </Link>
@@ -194,10 +194,10 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 href={hrefForPage(page - 1, values)}
                 className="btn-secondary px-3! py-1.5!"
               >
-                ← Previous
+                â† Previous
               </Link>
             ) : (
-              <span className="text-zinc-400">← Previous</span>
+              <span className="text-zinc-400">â† Previous</span>
             )}
             <span className="text-zinc-600">
               Page {page} of {totalPages}
@@ -207,10 +207,10 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 href={hrefForPage(page + 1, values)}
                 className="btn-secondary px-3! py-1.5!"
               >
-                Next →
+                Next â†’
               </Link>
             ) : (
-              <span className="text-zinc-400">Next →</span>
+              <span className="text-zinc-400">Next â†’</span>
             )}
           </nav>
         )}
@@ -218,3 +218,4 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
     </div>
   );
 }
+

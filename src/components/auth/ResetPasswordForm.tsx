@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useActionState } from "react";
@@ -51,14 +51,15 @@ export function ResetPasswordForm() {
       </div>
 
       <button type="submit" disabled={pending} className="btn-primary w-full">
-        {pending ? "Saving…" : "Set new password"}
+        {pending ? "Savingâ€¦" : "Set new password"}
       </button>
 
       <p className="text-center text-sm text-zinc-600">
-        <Link href="/login" className="font-medium text-blue-700 hover:underline">
+        <Link href="/login" className="font-medium text-indigo-600 hover:underline">
           Back to log in
         </Link>
       </p>
     </form>
   );
 }
+

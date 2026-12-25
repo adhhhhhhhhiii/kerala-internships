@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth";
 import { ProfileForm } from "@/components/profile/ProfileForm";
@@ -20,9 +20,9 @@ export default async function ProfileEditPage() {
     <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
       <Link
         href="/profile"
-        className="text-sm font-medium text-blue-700 hover:underline"
+        className="text-sm font-medium text-indigo-600 hover:underline"
       >
-        ← Back to profile
+        â† Back to profile
       </Link>
       <h1 className="mb-4 mt-2 text-xl font-bold text-zinc-900">
         Edit profile
@@ -36,3 +36,4 @@ export default async function ProfileEditPage() {
     </div>
   );
 }
+

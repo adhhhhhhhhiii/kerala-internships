@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { PaymentBadge } from "@/components/internship/PaymentBadge";
 import { MODE_LABELS } from "@/lib/constants/enums";
 import { formatDate, formatDuration, skillList } from "@/lib/utils";
@@ -11,7 +11,7 @@ export function InternshipCard({ item }: { item: InternshipWithCompany }) {
   return (
     <Link
       href={`/internships/${item.id}`}
-      className="card block p-4 transition-colors hover:border-blue-300 hover:shadow-md"
+      className="card block p-4 transition-colors hover:border-indigo-200 hover:shadow-md"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
@@ -28,7 +28,7 @@ export function InternshipCard({ item }: { item: InternshipWithCompany }) {
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-zinc-600">
         <span>
           {item.district}
-          {item.tech_park ? ` · ${item.tech_park}` : ""}
+          {item.tech_park ? ` Â· ${item.tech_park}` : ""}
         </span>
         <span>{MODE_LABELS[item.mode]}</span>
         <span>{formatDuration(item.duration_weeks)}</span>
@@ -39,7 +39,7 @@ export function InternshipCard({ item }: { item: InternshipWithCompany }) {
           {skills.map((skill) => (
             <span
               key={skill}
-              className="rounded bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-600"
+              className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-zinc-600"
             >
               {skill}
             </span>
@@ -48,10 +48,11 @@ export function InternshipCard({ item }: { item: InternshipWithCompany }) {
       )}
 
       {item.apply_by && (
-        <p className="mt-2 text-xs font-medium text-blue-700">
+        <p className="mt-2 text-xs font-medium text-indigo-600">
           Apply by {formatDate(item.apply_by)}
         </p>
       )}
     </Link>
   );
 }
+

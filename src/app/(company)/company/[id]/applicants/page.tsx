@@ -79,7 +79,7 @@ export default async function ApplicantsPage({
     <div className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
       <Link
         href="/company"
-        className="text-sm font-medium text-blue-700 hover:underline"
+        className="text-sm font-medium text-indigo-600 hover:underline"
       >
         ← Back to dashboard
       </Link>
@@ -98,7 +98,7 @@ export default async function ApplicantsPage({
               No posts match this filter.{" "}
               <Link
                 href={`/company/${id}/applicants`}
-                className="font-medium text-blue-700 hover:underline"
+                className="font-medium text-indigo-600 hover:underline"
               >
                 Show all posts
               </Link>
@@ -160,7 +160,7 @@ export default async function ApplicantsPage({
                               {skills.map((skill) => (
                                 <span
                                   key={skill}
-                                  className="rounded bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-600"
+                                  className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-zinc-600"
                                 >
                                   {skill}
                                 </span>

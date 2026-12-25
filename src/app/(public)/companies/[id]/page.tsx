@@ -70,7 +70,7 @@ export default async function CompanyPage({
             href={company.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-block text-sm font-semibold text-blue-700 hover:underline"
+            className="mt-2 inline-block text-sm font-semibold text-indigo-600 hover:underline"
           >
             {company.website.replace(/^https?:\/\//, "")} ↗
           </a>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -11,7 +11,7 @@ import type { Profile } from "@/lib/types";
  * view (instant, cacheable HTML); the browser then fetches /api/session
  * and swaps in the real links for logged-in users.
  *
- * This keeps every public page eligible for edge caching — the previous
+ * This keeps every public page eligible for edge caching â€” the previous
  * server-side getProfile() here forced the whole site to render per
  * visitor.
  */
@@ -36,26 +36,26 @@ export function HeaderAuth() {
   return (
     <>
       <nav className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-zinc-600">
-        <Link href="/internships" className="hover:text-blue-700">
+        <Link href="/internships" className="hover:text-indigo-600">
           Browse
         </Link>
         {profile?.role === "student" && (
           <>
-            <Link href="/applications" className="hover:text-blue-700">
+            <Link href="/applications" className="hover:text-indigo-600">
               My applications
             </Link>
-            <Link href="/profile" className="hover:text-blue-700">
+            <Link href="/profile" className="hover:text-indigo-600">
               Profile
             </Link>
           </>
         )}
         {profile?.role === "company" && (
-          <Link href="/company" className="hover:text-blue-700">
+          <Link href="/company" className="hover:text-indigo-600">
             Dashboard
           </Link>
         )}
         {profile?.role === "admin" && (
-          <Link href="/admin" className="hover:text-blue-700">
+          <Link href="/admin" className="hover:text-indigo-600">
             Admin
           </Link>
         )}
@@ -65,7 +65,7 @@ export function HeaderAuth() {
         {profile ? (
           <>
             <span className="hidden items-center gap-2 sm:flex">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-600">
                 {initials(profile.full_name)}
               </span>
               <span className="max-w-[10rem] truncate font-medium text-zinc-700">
@@ -92,3 +92,4 @@ export function HeaderAuth() {
     </>
   );
 }
+

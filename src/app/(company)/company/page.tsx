@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth";
 import { PaymentBadge } from "@/components/internship/PaymentBadge";
@@ -31,7 +31,7 @@ export default async function CompanyDashboardPage() {
           </h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-zinc-600">
             Tell students who you are. Our team reviews every company before
-            its posts go public — usually within a day.
+            its posts go public â€” usually within a day.
           </p>
           <Link href="/company/new" className="btn-primary mt-5 inline-flex">
             Get started
@@ -79,7 +79,7 @@ export default async function CompanyDashboardPage() {
       {/* Status banners */}
       {company.status === "pending" && (
         <div className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          Your company is awaiting approval. You can create posts now — they
+          Your company is awaiting approval. You can create posts now â€” they
           will become visible to students once an admin approves you.
         </div>
       )}
@@ -109,7 +109,7 @@ export default async function CompanyDashboardPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/internships/${post.id}`}
-                      className="font-semibold text-zinc-900 hover:text-blue-700 hover:underline"
+                      className="font-semibold text-zinc-900 hover:text-indigo-600 hover:underline"
                     >
                       {post.title}
                     </Link>
@@ -126,9 +126,9 @@ export default async function CompanyDashboardPage() {
                   </div>
                   <p className="mt-1 text-sm text-zinc-600">
                     {post.district}
-                    {post.tech_park ? ` · ${post.tech_park}` : ""} ·{" "}
-                    {MODE_LABELS[post.mode]} · {formatDuration(post.duration_weeks)}{" "}
-                    · {post.applications[0]?.count ?? 0} applicant
+                    {post.tech_park ? ` Â· ${post.tech_park}` : ""} Â·{" "}
+                    {MODE_LABELS[post.mode]} Â· {formatDuration(post.duration_weeks)}{" "}
+                    Â· {post.applications[0]?.count ?? 0} applicant
                     {(post.applications[0]?.count ?? 0) === 1 ? "" : "s"}
                   </p>
                   <div className="mt-2">
@@ -162,3 +162,4 @@ export default async function CompanyDashboardPage() {
     </div>
   );
 }
+

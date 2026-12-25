@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { cn } from "@/lib/utils";
 
@@ -25,7 +25,7 @@ export function RolePicker({
 }) {
   return (
     <fieldset>
-      <legend className="label">I am a…</legend>
+      <legend className="label">I am aâ€¦</legend>
       <div className="grid grid-cols-2 gap-2">
         {OPTIONS.map((option) => (
           <label
@@ -33,7 +33,7 @@ export function RolePicker({
             className={cn(
               "cursor-pointer rounded-md border p-3 text-center text-sm transition-colors",
               value === option.value
-                ? "border-blue-600 bg-blue-50 font-semibold text-blue-800"
+                ? "border-indigo-500 bg-indigo-50 font-semibold text-indigo-800"
                 : "border-zinc-300 bg-white text-zinc-600 hover:border-zinc-400",
             )}
           >
@@ -55,3 +55,4 @@ export function RolePicker({
     </fieldset>
   );
 }
+

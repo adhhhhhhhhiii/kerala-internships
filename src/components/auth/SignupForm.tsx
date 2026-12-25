@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
@@ -71,7 +71,7 @@ export function SignupForm() {
       </div>
 
       <button type="submit" disabled={pending} className="btn-primary w-full">
-        {pending ? "Creating account…" : "Create account"}
+        {pending ? "Creating accountâ€¦" : "Create account"}
       </button>
       </form>
 
@@ -80,10 +80,11 @@ export function SignupForm() {
 
       <p className="mt-4 text-center text-sm text-zinc-600">
         Already registered?{" "}
-        <Link href="/login" className="font-medium text-blue-700 hover:underline">
+        <Link href="/login" className="font-medium text-indigo-600 hover:underline">
           Log in
         </Link>
       </p>
     </>
   );
 }
+

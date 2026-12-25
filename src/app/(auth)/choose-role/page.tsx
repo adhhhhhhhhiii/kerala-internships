@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getProfile, homeFor } from "@/lib/auth";
 import { ChooseRoleForm } from "@/components/auth/ChooseRoleForm";
@@ -23,9 +23,10 @@ export default async function ChooseRolePage() {
     <>
       <h1 className="mb-1 text-xl font-bold text-zinc-900">One last step</h1>
       <p className="mb-5 text-sm text-zinc-600">
-        How will you use KeralaInternships? You can&apos;t change this later.
+        How will you use OpenBot AI? You can&apos;t change this later.
       </p>
       <ChooseRoleForm fullName={result.profile.full_name} />
     </>
   );
 }
+

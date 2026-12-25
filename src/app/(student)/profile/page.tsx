@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser, requireRole } from "@/lib/auth";
 import { skillList } from "@/lib/utils";
@@ -40,7 +40,7 @@ export default async function ProfilePage() {
             <div>
               <dt className="text-zinc-500">Email</dt>
               <dd className="font-medium text-zinc-900">
-                {user?.email ?? "—"}
+                {user?.email ?? "â€”"}
               </dd>
             </div>
           </dl>
@@ -52,32 +52,32 @@ export default async function ProfilePage() {
           </h2>
           {!student?.college && !student?.course && skills.length === 0 ? (
             <p className="text-sm text-zinc-600">
-              Your profile is empty — fill it in so companies see who you are.
+              Your profile is empty â€” fill it in so companies see who you are.
             </p>
           ) : (
             <dl className="grid gap-2 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-zinc-500">College</dt>
                 <dd className="font-medium text-zinc-900">
-                  {student?.college ?? "—"}
+                  {student?.college ?? "â€”"}
                 </dd>
               </div>
               <div>
                 <dt className="text-zinc-500">Course</dt>
                 <dd className="font-medium text-zinc-900">
-                  {student?.course ?? "—"}
+                  {student?.course ?? "â€”"}
                 </dd>
               </div>
               <div>
                 <dt className="text-zinc-500">Graduating</dt>
                 <dd className="font-medium text-zinc-900">
-                  {student?.graduation_year ?? "—"}
+                  {student?.graduation_year ?? "â€”"}
                 </dd>
               </div>
               <div>
                 <dt className="text-zinc-500">District</dt>
                 <dd className="font-medium text-zinc-900">
-                  {student?.district ?? "—"}
+                  {student?.district ?? "â€”"}
                 </dd>
               </div>
               {skills.length > 0 && (
@@ -87,7 +87,7 @@ export default async function ProfilePage() {
                     {skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-700"
+                        className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-zinc-700"
                       >
                         {skill}
                       </span>
@@ -117,13 +117,13 @@ export default async function ProfilePage() {
           </h2>
           {student?.resume_path ? (
             <p className="text-sm text-green-800">
-              ✓ <span className="font-medium">{student.resume_name}</span> on
+              âœ“ <span className="font-medium">{student.resume_name}</span> on
               file. Only you and companies you apply to can access it.
             </p>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm text-zinc-600">
-                No resume uploaded yet — you need one to apply.
+                No resume uploaded yet â€” you need one to apply.
               </p>
               <Link href="/profile/edit" className="btn-secondary">
                 Upload now
@@ -135,3 +135,4 @@ export default async function ProfilePage() {
     </div>
   );
 }
+

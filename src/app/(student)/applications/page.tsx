@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth";
 import { PaymentBadge } from "@/components/internship/PaymentBadge";
@@ -57,7 +57,7 @@ export default async function ApplicationsPage() {
                     {post ? (
                       <Link
                         href={`/internships/${post.id}`}
-                        className="block font-semibold text-zinc-900 hover:text-blue-700 hover:underline"
+                        className="block font-semibold text-zinc-900 hover:text-indigo-600 hover:underline"
                       >
                         {post.title}
                       </Link>
@@ -67,7 +67,7 @@ export default async function ApplicationsPage() {
                       </p>
                     )}
                     <p className="mt-1 text-sm text-zinc-600">
-                      {post ? `${post.district} · ${MODE_LABELS[post.mode]} · ` : ""}
+                      {post ? `${post.district} Â· ${MODE_LABELS[post.mode]} Â· ` : ""}
                       Applied {formatDate(app.created_at)}
                     </p>
                   </div>
@@ -89,3 +89,4 @@ export default async function ApplicationsPage() {
     </div>
   );
 }
+

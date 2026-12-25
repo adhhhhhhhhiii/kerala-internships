@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState } from "react";
 import { saveStudentProfile } from "@/actions/profile";
@@ -139,7 +139,7 @@ export function ProfileForm({
           name="resume"
           type="file"
           accept="application/pdf"
-          className="block w-full text-sm text-zinc-600 file:mr-3 file:rounded-md file:border-0 file:bg-blue-700 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-blue-800"
+          className="block w-full text-sm text-zinc-600 file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-blue-800"
         />
         <p className="mt-2 text-xs text-zinc-500">
           {student?.resume_name ? (
@@ -157,8 +157,9 @@ export function ProfileForm({
       </div>
 
       <button type="submit" disabled={pending} className="btn-primary">
-        {pending ? "Saving…" : "Save profile"}
+        {pending ? "Savingâ€¦" : "Save profile"}
       </button>
     </form>
   );
 }
+

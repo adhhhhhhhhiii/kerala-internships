@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth";
@@ -21,9 +21,9 @@ export default async function NewInternshipPage() {
     <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
       <Link
         href="/company"
-        className="text-sm font-medium text-blue-700 hover:underline"
+        className="text-sm font-medium text-indigo-600 hover:underline"
       >
-        ← Back to dashboard
+        â† Back to dashboard
       </Link>
       <h1 className="mb-1 mt-2 text-xl font-bold text-zinc-900">
         New internship post
@@ -38,3 +38,4 @@ export default async function NewInternshipPage() {
     </div>
   );
 }
+

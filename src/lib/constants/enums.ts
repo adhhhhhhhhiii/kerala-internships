@@ -1,4 +1,4 @@
-// Enumerations shared by the database CHECK constraints and the UI.
+﻿// Enumerations shared by the database CHECK constraints and the UI.
 // Keep these in sync with supabase/migrations/*.sql.
 
 export const ROLES = ["student", "company", "admin"] as const;
@@ -51,7 +51,7 @@ export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
 
 /** Tailwind classes per application status (StatusBadge). */
 export const APPLICATION_STATUS_BADGES: Record<ApplicationStatus, string> = {
-  applied: "bg-zinc-100 text-zinc-700",
+  applied: "bg-slate-100 text-zinc-700",
   shortlisted: "bg-amber-100 text-amber-800",
   rejected: "bg-red-100 text-red-700",
   selected: "bg-green-100 text-green-800",
@@ -65,9 +65,10 @@ export const COMPANY_STATUS_BADGES: Record<CompanyStatus, string> = {
 
 /** Duration filter ranges, matched against duration_weeks. */
 export const DURATION_OPTIONS = [
-  { value: "1-4", label: "1–4 weeks", min: 1, max: 4 },
-  { value: "5-12", label: "5–12 weeks", min: 5, max: 12 },
+  { value: "1-4", label: "1â€“4 weeks", min: 1, max: 4 },
+  { value: "5-12", label: "5â€“12 weeks", min: 5, max: 12 },
   { value: "13+", label: "13+ weeks", min: 13, max: 52 },
 ] as const;
 
 export type DurationOption = (typeof DURATION_OPTIONS)[number];
+
