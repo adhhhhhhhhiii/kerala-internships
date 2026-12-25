@@ -46,19 +46,13 @@ const POPULAR = ["React", "Python", "Figma", "Node.js"];
 export async function HomeHero() {
   const supabase = createAnonClient();
 
-  const [{ data: rows }, { count: approvedCompanies }] = await Promise.all([
-    supabase
-      .from("internships")
-      .select("*, companies!inner(id, name, district, tech_park, status)")
-      .eq("status", "open")
-      .eq("companies.status", "approved")
-      .order("created_at", { ascending: false })
-      .order("id", { ascending: true }),
-    supabase
-      .from("companies")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "approved"),
-  ]);
+  const { data: rows } = await supabase
+    .from("internships")
+    .select("*, companies!inner(id, name, district, tech_park, status)")
+    .eq("status", "open")
+    .eq("companies.status", "approved")
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: true });
 
   const open = (rows ?? []) as InternshipWithCompany[];
 
@@ -143,7 +137,7 @@ export async function HomeHero() {
         </div>
 
         {/* Summary strip */}
-        <dl className="mt-10 grid grid-cols-2 divide-y divide-line border-y border-line sm:grid-cols-4 sm:divide-y-0 sm:divide-x">
+        <dl className="mt-10 grid grid-cols-2 divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
           <div className="py-5 pr-4 sm:px-6 sm:first:pl-0">
             <dt className="text-xs font-medium text-ink-subtle">
               Open internships
@@ -154,14 +148,6 @@ export async function HomeHero() {
           </div>
           <div className="py-5 pl-4 sm:px-6">
             <dt className="text-xs font-medium text-ink-subtle">
-              Approved companies
-            </dt>
-            <dd className="mt-1 font-mono text-2xl font-medium tabular-nums text-ink">
-              {approvedCompanies ?? 0}
-            </dd>
-          </div>
-          <div className="py-5 pr-4 sm:px-6">
-            <dt className="text-xs font-medium text-ink-subtle">
               Paid stipend roles
             </dt>
             <dd className="mt-1 font-mono text-2xl font-medium tabular-nums text-accent">
@@ -171,7 +157,7 @@ export async function HomeHero() {
               </span>
             </dd>
           </div>
-          <div className="py-5 pl-4 sm:px-6 sm:last:pr-0">
+          <div className="py-5 pr-4 sm:px-6 sm:last:pr-0">
             <dt className="text-xs font-medium text-ink-subtle">
               Districts hiring
             </dt>
