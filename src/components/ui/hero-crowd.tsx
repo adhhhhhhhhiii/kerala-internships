@@ -5,9 +5,9 @@ import { SearchBar } from "@/components/internship/SearchBar";
 
 export function HeroCrowd() {
   return (
-    <section className="relative overflow-hidden bg-white px-4 pb-0 pt-10 text-slate-900 sm:pt-14">
+    <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-white px-4 pb-0 pt-10 text-slate-900 sm:pt-14">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_420px_at_50%_-10%,rgba(199,210,254,0.7),transparent_65%)]" />
-      <div className="relative z-10 mx-auto max-w-4xl text-center">
+      <div className="relative z-10 mx-auto w-full max-w-4xl text-center">
         <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-indigo-700 shadow-sm backdrop-blur sm:px-4 sm:text-xs">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           Built for Kerala&apos;s next builders
@@ -32,7 +32,7 @@ export function HeroCrowd() {
         </div>
       </div>
 
-      <div className="relative mx-auto mt-2 h-[38vh] min-h-[260px] w-full max-w-6xl overflow-hidden sm:h-[46vh] sm:min-h-[340px]">
+      <div className="relative mx-auto mt-auto min-h-[42svh] w-full max-w-6xl flex-1 overflow-hidden pt-4 sm:min-h-[50svh]">
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-white to-transparent" />
         <CrowdCanvas src="/images/peeps.png" rows={15} cols={7} />
       </div>
