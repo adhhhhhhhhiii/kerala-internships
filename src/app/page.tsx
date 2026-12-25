@@ -1,7 +1,7 @@
 ﻿import Link from "next/link";
 import { createAnonClient } from "@/lib/supabase/anon";
 import { InternshipCard } from "@/components/internship/InternshipCard";
-import { HeroCrowd } from "@/components/ui/hero-crowd";
+import { HeroBrusha } from "@/components/ui/hero-brusha";
 import type { InternshipWithCompany } from "@/lib/types";
 
 export const metadata = { title: "Kerala Internships" };
@@ -27,7 +27,7 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <HeroCrowd />
+      <HeroBrusha />
 
       {/* Latest posts */}
       <section className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-10">
