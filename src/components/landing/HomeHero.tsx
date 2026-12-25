@@ -81,81 +81,65 @@ export async function HomeHero() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero split */}
+      {/* Hero */}
       <section className="mx-auto w-full max-w-[1200px] px-4 pt-10 pb-8 sm:px-6 sm:pt-14 lg:px-8 lg:pt-16">
-        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="flex flex-col justify-center lg:col-span-6">
-            <h1 className="text-balance font-display text-[clamp(2.35rem,4.4vw,3.85rem)] leading-[1.03] font-bold tracking-[-0.035em] text-ink">
-              Find real tech internships across Kerala.
-            </h1>
+        <div className="max-w-[760px]">
+          <h1 className="text-balance font-display text-[clamp(2.35rem,4.4vw,3.85rem)] leading-[1.03] font-bold tracking-[-0.035em] text-ink">
+            Find real tech internships across Kerala.
+          </h1>
 
-            <p className="mt-5 max-w-[50ch] text-base leading-relaxed text-ink-muted sm:text-[17px]">
-              Browse verified roles across Infopark, Technopark, Cyberpark, and
-              remote teams in all 14 districts &mdash; with stipend, free, or
-              fee terms stated clearly before you apply.
-            </p>
+          <p className="mt-5 max-w-[50ch] text-base leading-relaxed text-ink-muted sm:text-[17px]">
+            Browse verified roles across Infopark, Technopark, Cyberpark, and
+            remote teams in all 14 districts &mdash; with stipend, free, or fee
+            terms stated clearly before you apply.
+          </p>
 
-            {/* Primary search bar — a plain GET, so it works without JS */}
-            <form
-              action="/internships"
-              method="get"
-              className="mt-8 flex flex-col gap-2 rounded-lg border border-line-strong bg-surface p-1.5 sm:flex-row sm:items-center"
-            >
-              <div className="flex min-w-0 flex-1 items-center gap-2.5 px-3">
-                <Search
-                  className="h-4 w-4 shrink-0 text-ink-subtle"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  name="q"
-                  placeholder="Search role, skill, or company"
-                  aria-label="Search internships by role, skill, or company"
-                  className="min-w-0 w-full bg-transparent py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-accent-hover"
-              >
-                Search roles
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </form>
-
-            {/* Quick filter links */}
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-ink-muted">
-              <span className="text-ink-subtle">Popular:</span>
-              {POPULAR.map((skill) => (
-                <Link
-                  key={skill}
-                  href={`/internships?q=${encodeURIComponent(skill)}`}
-                  className="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                >
-                  {skill}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative h-full min-h-[260px] overflow-hidden rounded-lg border border-line bg-surface-muted lg:min-h-[380px]">
-              <Image
-                src="/images/hero_kochi_tech_1798185650001.jpg"
-                alt="Modern software engineering studio in Kochi overlooking calm Kerala backwaters and palm trees"
-                fill
-                priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+          {/* Primary search bar — a plain GET, so it works without JS */}
+          <form
+            action="/internships"
+            method="get"
+            className="mt-8 flex flex-col gap-2 rounded-lg border border-line-strong bg-surface p-1.5 sm:flex-row sm:items-center"
+          >
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 px-3">
+              <Search
+                className="h-4 w-4 shrink-0 text-ink-subtle"
+                aria-hidden="true"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 via-ink/30 to-transparent px-5 pt-12 pb-4">
-                <p className="text-xs font-medium text-white/95">
-                  Kochi &middot; Thiruvananthapuram &middot; Kozhikode &middot;
-                  Remote across 14 districts
-                </p>
-              </div>
+              <input
+                type="search"
+                name="q"
+                placeholder="Search role, skill, or company"
+                aria-label="Search internships by role, skill, or company"
+                className="min-w-0 w-full bg-transparent py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:outline-none"
+              />
             </div>
+            <button
+              type="submit"
+              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-accent-hover"
+            >
+              Search roles
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </form>
+
+          {/* Quick filter links */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-ink-muted">
+            <span className="text-ink-subtle">Popular:</span>
+            {POPULAR.map((skill) => (
+              <Link
+                key={skill}
+                href={`/internships?q=${encodeURIComponent(skill)}`}
+                className="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+              >
+                {skill}
+              </Link>
+            ))}
           </div>
+
+          <p className="mt-8 text-xs font-medium text-ink-subtle">
+            Kochi &middot; Thiruvananthapuram &middot; Kozhikode &middot; Remote
+            across 14 districts
+          </p>
         </div>
 
         {/* Summary strip */}
