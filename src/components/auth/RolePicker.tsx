@@ -33,8 +33,8 @@ export function RolePicker({
             className={cn(
               "cursor-pointer rounded-md border p-3 text-center text-sm transition-colors",
               value === option.value
-                ? "border-indigo-500 bg-indigo-50 font-semibold text-indigo-800"
-                : "border-slate-300 bg-white text-slate-600 hover:border-zinc-400",
+                ? "border-accent bg-accent-tint font-semibold text-accent-hover"
+                : "border-line-strong bg-white text-ink-muted hover:border-ink-subtle",
             )}
           >
             <input
@@ -46,7 +46,7 @@ export function RolePicker({
               className="sr-only"
             />
             <span className="block">{option.label}</span>
-            <span className="block text-xs font-normal text-slate-500">
+            <span className="block text-xs font-normal text-ink-subtle">
               {option.hint}
             </span>
           </label>

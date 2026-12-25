@@ -28,11 +28,11 @@ export default async function EditInternshipPage({
     <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
       <Link
         href="/company"
-        className="text-sm font-medium text-indigo-600 hover:underline"
+        className="text-sm font-medium text-accent hover:underline"
       >
         ← Back to dashboard
       </Link>
-      <h1 className="mb-4 mt-2 text-xl font-bold text-slate-900">
+      <h1 className="mb-4 mt-2 text-xl font-bold text-ink">
         Edit post
       </h1>
       <div className="card p-5">

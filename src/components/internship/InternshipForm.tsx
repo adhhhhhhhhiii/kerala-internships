@@ -77,7 +77,7 @@ export function InternshipForm({
 
       <div>
         <label htmlFor="skills" className="label">
-          Skills <span className="font-normal text-slate-500">(comma separated)</span>
+          Skills <span className="font-normal text-ink-subtle">(comma separated)</span>
         </label>
         <input
           id="skills"
@@ -173,7 +173,7 @@ export function InternshipForm({
         </div>
         <div>
           <label htmlFor="applyBy" className="label">
-            Apply by <span className="font-normal text-slate-500">(optional)</span>
+            Apply by <span className="font-normal text-ink-subtle">(optional)</span>
           </label>
           <input
             id="applyBy"

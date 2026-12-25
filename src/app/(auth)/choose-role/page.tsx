@@ -21,8 +21,8 @@ export default async function ChooseRolePage() {
 
   return (
     <>
-      <h1 className="mb-1 text-xl font-bold text-slate-900">One last step</h1>
-      <p className="mb-5 text-sm text-slate-600">
+      <h1 className="mb-1 text-xl font-bold text-ink">One last step</h1>
+      <p className="mb-5 text-sm text-ink-muted">
         How will you use Kerala Internships? You can&apos;t change this later.
       </p>
       <ChooseRoleForm fullName={result.profile.full_name} />

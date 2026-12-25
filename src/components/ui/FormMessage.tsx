@@ -5,14 +5,14 @@ export function FormMessage({ state }: { state: ActionState }) {
   if (!state) return null;
   if (state.error) {
     return (
-      <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+      <p className="rounded-md border border-danger-tint bg-danger-tint px-3 py-2 text-sm text-danger-ink">
         {state.error}
       </p>
     );
   }
   if (state.success) {
     return (
-      <p className="rounded-md border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-800">
+      <p className="rounded-md border border-accent-tint bg-accent-tint px-3 py-2 text-sm text-accent-hover">
         {state.success}
       </p>
     );

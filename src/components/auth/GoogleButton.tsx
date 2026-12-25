@@ -55,11 +55,11 @@ export function GoogleButton() {
 export function OrDivider() {
   return (
     <div className="my-4 flex items-center gap-3" aria-hidden="true">
-      <span className="h-px flex-1 bg-slate-200" />
-      <span className="text-xs font-medium uppercase tracking-wide text-slate-400">
+      <span className="h-px flex-1 bg-line" />
+      <span className="text-xs font-medium uppercase tracking-wide text-ink-subtle">
         or
       </span>
-      <span className="h-px flex-1 bg-slate-200" />
+      <span className="h-px flex-1 bg-line" />
     </div>
   );
 }

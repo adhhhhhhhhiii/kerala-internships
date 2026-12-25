@@ -13,7 +13,7 @@ export function ApplyButton({ internshipId }: { internshipId: string }) {
 
   if (state?.success) {
     return (
-      <p className="rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">
+      <p className="rounded-md border border-accent-tint bg-accent-tint px-4 py-3 text-sm font-medium text-accent-hover">
         {state.success}{" "}
         <a href="/applications" className="underline">
           Track it here

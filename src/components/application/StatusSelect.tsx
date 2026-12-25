@@ -48,7 +48,7 @@ export function StatusSelect({
           </option>
         ))}
       </select>
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && <span className="text-xs text-danger-ink">{error}</span>}
     </div>
   );
 }

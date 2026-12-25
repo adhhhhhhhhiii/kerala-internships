@@ -34,9 +34,14 @@ describe("formatPayment — shown on every card", () => {
 
 describe("paymentBadgeClass", () => {
   it("gives each payment type a distinct colour", () => {
-    expect(paymentBadgeClass("stipend")).toContain("green");
-    expect(paymentBadgeClass("free")).toContain("sky");
-    expect(paymentBadgeClass("student_pays")).toContain("amber");
+    const stipend = paymentBadgeClass("stipend");
+    const free = paymentBadgeClass("free");
+    const studentPays = paymentBadgeClass("student_pays");
+
+    expect(stipend).toContain("accent");
+    expect(free).toContain("teal");
+    expect(studentPays).toContain("amber");
+    expect(new Set([stipend, free, studentPays]).size).toBe(3);
   });
 });
 

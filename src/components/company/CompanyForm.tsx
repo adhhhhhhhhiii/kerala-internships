@@ -72,7 +72,7 @@ export function CompanyForm({
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="sm:col-span-3">
           <label htmlFor="website" className="label">
-            Website <span className="font-normal text-slate-500">(optional)</span>
+            Website <span className="font-normal text-ink-subtle">(optional)</span>
           </label>
           <input
             id="website"
@@ -105,7 +105,7 @@ export function CompanyForm({
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="techPark" className="label">
-            Tech park <span className="font-normal text-slate-500">(optional)</span>
+            Tech park <span className="font-normal text-ink-subtle">(optional)</span>
           </label>
           <select
             id="techPark"

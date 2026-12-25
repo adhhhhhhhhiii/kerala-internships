@@ -46,10 +46,10 @@ export default async function CompanyPage({
       <header className="card p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-extrabold text-slate-900">
+            <h1 className="text-2xl font-extrabold text-ink">
               {company.name}
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-ink-muted">
               {company.district}
               {company.tech_park ? ` · ${company.tech_park}` : ""} · Joined{" "}
               {formatDate(company.created_at)}
@@ -70,13 +70,13 @@ export default async function CompanyPage({
             href={company.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-block text-sm font-semibold text-indigo-600 hover:underline"
+            className="mt-2 inline-block text-sm font-semibold text-accent hover:underline"
           >
             {company.website.replace(/^https?:\/\//, "")} ↗
           </a>
         )}
 
-        <p className="mt-3 text-sm leading-6 whitespace-pre-line text-slate-800">
+        <p className="mt-3 text-sm leading-6 whitespace-pre-line text-ink">
           {company.description}
         </p>
 
@@ -95,7 +95,7 @@ export default async function CompanyPage({
         )}
       </header>
 
-      <h2 className="mb-3 mt-6 text-lg font-bold text-slate-900">
+      <h2 className="mb-3 mt-6 text-lg font-bold text-ink">
         {isOwner
           ? openCount === posts.length
             ? `${posts.length} open post${posts.length === 1 ? "" : "s"}`
@@ -104,7 +104,7 @@ export default async function CompanyPage({
       </h2>
 
       {posts.length === 0 ? (
-        <div className="card p-6 text-center text-sm text-slate-600">
+        <div className="card p-6 text-center text-sm text-ink-muted">
           No {isOwner ? "" : "open "}internships posted yet.
         </div>
       ) : (

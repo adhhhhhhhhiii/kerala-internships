@@ -49,7 +49,7 @@ export function FilterBar({ values }: { values: FilterValues }) {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 shadow-sm"
+          className="inline-flex items-center gap-2 rounded-full border border-accent-tint bg-accent-tint px-4 py-2.5 text-sm font-semibold text-accent-hover shadow-sm"
           aria-expanded={open}
           aria-controls="mobile-filters"
         >
@@ -58,13 +58,13 @@ export function FilterBar({ values }: { values: FilterValues }) {
           </svg>
           <span>Filters</span>
           {activeCount > 0 && (
-            <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
+            <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1.5 py-0.5 text-[11px] font-bold text-white">
               {activeCount}
             </span>
           )}
         </button>
         {hasFilters && (
-          <Link href="/internships" className="text-sm font-medium text-indigo-600 hover:underline">
+          <Link href="/internships" className="text-sm font-medium text-accent hover:underline">
             Clear all
           </Link>
         )}
@@ -131,7 +131,7 @@ export function FilterBar({ values }: { values: FilterValues }) {
         <div className="flex items-center gap-3 pt-1">
           <button type="submit" className="btn-primary flex-1 rounded-full">Apply filters</button>
           {hasFilters && (
-            <Link href="/internships" className="hidden text-sm font-medium text-indigo-600 hover:underline lg:inline">Clear</Link>
+            <Link href="/internships" className="hidden text-sm font-medium text-accent hover:underline lg:inline">Clear</Link>
           )}
         </div>
       </div>

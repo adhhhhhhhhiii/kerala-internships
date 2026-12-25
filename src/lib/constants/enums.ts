@@ -51,16 +51,16 @@ export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
 
 /** Tailwind classes per application status (StatusBadge). */
 export const APPLICATION_STATUS_BADGES: Record<ApplicationStatus, string> = {
-  applied: "bg-slate-100 text-slate-700",
-  shortlisted: "bg-amber-100 text-amber-800",
-  rejected: "bg-red-100 text-red-700",
-  selected: "bg-green-100 text-green-800",
+  applied: "bg-surface-muted text-ink-muted",
+  shortlisted: "bg-amber-tint text-amber-ink",
+  rejected: "bg-danger-tint text-danger-ink",
+  selected: "bg-accent-tint text-accent",
 };
 
 export const COMPANY_STATUS_BADGES: Record<CompanyStatus, string> = {
-  pending: "bg-amber-100 text-amber-800",
-  approved: "bg-green-100 text-green-800",
-  rejected: "bg-red-100 text-red-700",
+  pending: "bg-amber-tint text-amber-ink",
+  approved: "bg-accent-tint text-accent",
+  rejected: "bg-danger-tint text-danger-ink",
 };
 
 /** Duration filter ranges, matched against duration_weeks. */

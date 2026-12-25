@@ -20,11 +20,11 @@ export default async function ProfileEditPage() {
     <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
       <Link
         href="/profile"
-        className="text-sm font-medium text-indigo-600 hover:underline"
+        className="text-sm font-medium text-accent hover:underline"
       >
         â† Back to profile
       </Link>
-      <h1 className="mb-4 mt-2 text-xl font-bold text-slate-900">
+      <h1 className="mb-4 mt-2 text-xl font-bold text-ink">
         Edit profile
       </h1>
       <div className="card p-5">

@@ -23,9 +23,9 @@ export function formatPayment(
 
 /** Badge colour per payment type. */
 export function paymentBadgeClass(paymentType: PaymentType): string {
-  if (paymentType === "stipend") return "bg-green-100 text-green-800";
-  if (paymentType === "free") return "bg-sky-100 text-sky-800";
-  return "bg-amber-100 text-amber-800";
+  if (paymentType === "stipend") return "bg-accent-tint text-accent";
+  if (paymentType === "free") return "bg-teal-tint text-teal-ink";
+  return "bg-amber-tint text-amber-ink";
 }
 
 export function formatDuration(weeks: number): string {

@@ -47,7 +47,7 @@ export default function InternshipsPage({
 }) {
   return (
     <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
-      <h1 className="mb-4 text-xl font-bold text-slate-900">
+      <h1 className="mb-4 text-xl font-bold text-ink">
         Browse internships
       </h1>
       <Suspense fallback={<ResultsSkeleton />}>
@@ -60,10 +60,10 @@ export default function InternshipsPage({
 function ResultsSkeleton() {
   return (
     <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-      <div className="card h-96 animate-pulse bg-slate-100" />
+      <div className="card h-96 animate-pulse bg-surface-muted" />
       <div className="grid gap-3 sm:grid-cols-2">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="card h-40 animate-pulse bg-slate-100" />
+          <div key={i} className="card h-40 animate-pulse bg-surface-muted" />
         ))}
       </div>
     </div>
@@ -150,7 +150,7 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
           <SearchBar initialQuery={values.q} />
         </div>
 
-        <p className="mb-3 text-sm text-slate-600">
+        <p className="mb-3 text-sm text-ink-muted">
           {total === 1
             ? "1 internship found"
             : items.length === 0
@@ -159,15 +159,15 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
         </p>
 
         {items.length === 0 ? (
-          <div className="card p-8 text-center text-sm text-slate-600">
-            <p className="font-medium text-slate-800">
+          <div className="card p-8 text-center text-sm text-ink-muted">
+            <p className="font-medium text-ink">
               {page > 1 && total > 0 ? "No posts on this page" : "No matches"}
             </p>
             <p className="mt-1">
               {page > 1 && total > 0 ? (
                 <Link
                   href={hrefForPage(totalPages, values)}
-                  className="font-medium text-indigo-600 hover:underline"
+                  className="font-medium text-accent hover:underline"
                 >
                   Go to page {totalPages}
                 </Link>
@@ -197,9 +197,9 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 â† Previous
               </Link>
             ) : (
-              <span className="text-slate-400">â† Previous</span>
+              <span className="text-ink-subtle">â† Previous</span>
             )}
-            <span className="text-slate-600">
+            <span className="text-ink-muted">
               Page {page} of {totalPages}
             </span>
             {page < totalPages ? (
@@ -210,7 +210,7 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 Next â†’
               </Link>
             ) : (
-              <span className="text-slate-400">Next â†’</span>
+              <span className="text-ink-subtle">Next â†’</span>
             )}
           </nav>
         )}

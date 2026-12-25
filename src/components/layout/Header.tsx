@@ -3,20 +3,22 @@ import { HeaderAuth } from "@/components/layout/HeaderAuth";
 
 /**
  * Top navigation - fully static, so it renders with the cached page.
- * The session-aware links (and the Log in / avatar area) live in
+ * The session-aware links (and the Account / Sign in area) live in
  * <HeaderAuth />, which fetches /api/session from the browser.
+ *
+ * Three zones on a 1200px measure: wordmark, centred nav, one action.
+ * The header is its own positioning context (sticky), which is what
+ * <HeaderAuth />'s mobile drawer anchors against.
  */
 export function Header() {
   return (
-    <header className="sticky top-0 z-20 border-b border-indigo-100/80 bg-white/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm shadow-indigo-200">
-            KI
-          </span>
-          <span className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
-            Kerala <span className="text-indigo-600">Internships</span>
-          </span>
+    <header className="sticky top-0 z-30 border-b border-line bg-canvas/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="font-display shrink-0 whitespace-nowrap text-lg font-bold tracking-[-0.03em] text-ink"
+        >
+          Kerala Internships
         </Link>
         <HeaderAuth />
       </div>

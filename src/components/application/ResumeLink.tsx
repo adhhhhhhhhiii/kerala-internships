@@ -42,7 +42,7 @@ export function ResumeLink({ applicationId }: { applicationId: string }) {
       >
         {pending ? "Opening…" : "View resume"}
       </button>
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && <span className="text-xs text-danger-ink">{error}</span>}
     </div>
   );
 }

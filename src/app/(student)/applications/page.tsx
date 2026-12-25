@@ -25,15 +25,15 @@ export default async function ApplicationsPage() {
 
   return (
     <div className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
-      <h1 className="text-xl font-bold text-slate-900">My applications</h1>
-      <p className="mt-1 text-sm text-slate-600">
+      <h1 className="text-xl font-bold text-ink">My applications</h1>
+      <p className="mt-1 text-sm text-ink-muted">
         Track every application from submitted to selected.
       </p>
 
       {applications.length === 0 ? (
         <div className="card mt-6 p-8 text-center">
-          <p className="font-medium text-slate-800">No applications yet</p>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="font-medium text-ink">No applications yet</p>
+          <p className="mt-1 text-sm text-ink-muted">
             Find an internship you like and hit Apply.
           </p>
           <Link href="/internships" className="btn-primary mt-4 inline-flex">
@@ -51,22 +51,22 @@ export default async function ApplicationsPage() {
               <li key={app.id} className="card p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-ink-subtle">
                       {post?.companies?.name ?? "Company"}
                     </p>
                     {post ? (
                       <Link
                         href={`/internships/${post.id}`}
-                        className="block font-semibold text-slate-900 hover:text-indigo-600 hover:underline"
+                        className="block font-semibold text-ink hover:text-accent hover:underline"
                       >
                         {post.title}
                       </Link>
                     ) : (
-                      <p className="block font-semibold text-slate-900">
+                      <p className="block font-semibold text-ink">
                         Internship no longer available
                       </p>
                     )}
-                    <p className="mt-1 text-sm text-slate-600">
+                    <p className="mt-1 text-sm text-ink-muted">
                       {post ? `${post.district} Â· ${MODE_LABELS[post.mode]} Â· ` : ""}
                       Applied {formatDate(app.created_at)}
                     </p>

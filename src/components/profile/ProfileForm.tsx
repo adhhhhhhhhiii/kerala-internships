@@ -130,7 +130,7 @@ export function ProfileForm({
         />
       </div>
 
-      <div className="rounded-md border border-slate-200/80 bg-slate-50 p-4">
+      <div className="rounded-md border border-line/80 bg-surface-muted p-4">
         <label htmlFor="resume" className="label">
           Resume (PDF, max 5 MB)
         </label>
@@ -139,13 +139,13 @@ export function ProfileForm({
           name="resume"
           type="file"
           accept="application/pdf"
-          className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-blue-800"
+          className="block w-full text-sm text-ink-muted file:mr-3 file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-accent-hover"
         />
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-ink-subtle">
           {student?.resume_name ? (
             <>
               Current resume:{" "}
-              <span className="font-medium text-slate-700">
+              <span className="font-medium text-ink-muted">
                 {student.resume_name}
               </span>
               . Choosing a new file replaces it.

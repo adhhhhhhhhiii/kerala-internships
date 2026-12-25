@@ -1,22 +1,17 @@
-﻿import { getProfile } from "@/lib/auth";
-import { SignInWall } from "@/components/landing/SignInWall";
-import { HomeContent } from "@/components/landing/HomeContent";
+﻿import { HomeHero } from "@/components/landing/HomeHero";
 
 /**
- * The landing. Signed-out visitors get the Higgsfield-style sign-in
- * wall; signed-in users get the internship home. The session check
- * is defensive: if Supabase is unreachable we still show the wall.
+ * The public home. Everyone gets the same hero — signed-out visitors
+ * reach sign-in through the Account pill in the header, exactly like
+ * the already-public /internships and /companies routes.
+ *
+ * Dropping the old getProfile() branch means this route no longer does
+ * a per-visitor session lookup just to pick a landing variant.
  */
-async function currentProfile() {
-  try {
-    return await getProfile();
-  } catch {
-    return null;
-  }
-}
+// Static, but re-rendered every 5 minutes so the hero's open-role counts
+// and "latest internships" grid stay fresh without a per-visitor query.
+export const revalidate = 300;
 
-export default async function HomePage() {
-  const profile = await currentProfile();
-  if (profile) return <HomeContent />;
-  return <SignInWall />;
+export default function HomePage() {
+  return <HomeHero />;
 }

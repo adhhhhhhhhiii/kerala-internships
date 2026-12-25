@@ -25,12 +25,12 @@ export default async function AdminPage() {
 
   return (
     <div className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
-      <h1 className="text-xl font-bold text-slate-900">Admin</h1>
-      <p className="mt-1 text-sm text-slate-600">
+      <h1 className="text-xl font-bold text-ink">Admin</h1>
+      <p className="mt-1 text-sm text-ink-muted">
         Only approved companies have public posts.{" "}
         <Link
           href="/internships"
-          className="font-medium text-indigo-600 hover:underline"
+          className="font-medium text-accent hover:underline"
         >
           See the public board â†’
         </Link>
@@ -38,12 +38,12 @@ export default async function AdminPage() {
 
       {/* Pending approval queue */}
       <section className="mt-6">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink-subtle">
           Awaiting approval ({pending.length})
         </h2>
 
         {pending.length === 0 ? (
-          <div className="card p-6 text-center text-sm text-slate-600">
+          <div className="card p-6 text-center text-sm text-ink-muted">
             Nothing waiting for review. ðŸŽ‰
           </div>
         ) : (
@@ -53,7 +53,7 @@ export default async function AdminPage() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold text-slate-900">
+                      <span className="font-semibold text-ink">
                         {company.name}
                       </span>
                       <span
@@ -65,7 +65,7 @@ export default async function AdminPage() {
                         {COMPANY_STATUS_LABELS[company.status]}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm text-slate-600">
+                    <p className="mt-1 text-sm text-ink-muted">
                       {company.district}
                       {company.tech_park ? ` Â· ${company.tech_park}` : ""} Â·
                       registered {formatDate(company.created_at)}
@@ -75,12 +75,12 @@ export default async function AdminPage() {
                         href={company.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 block text-sm font-medium text-indigo-600 hover:underline"
+                        className="mt-1 block text-sm font-medium text-accent hover:underline"
                       >
                         {company.website.replace(/^https?:\/\//, "")} â†—
                       </a>
                     )}
-                    <p className="mt-2 line-clamp-3 text-sm text-slate-700">
+                    <p className="mt-2 line-clamp-3 text-sm text-ink-muted">
                       {company.description}
                     </p>
                   </div>
@@ -95,13 +95,13 @@ export default async function AdminPage() {
 
       {/* All companies */}
       <section className="mt-8">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink-subtle">
           All companies ({companies.length})
         </h2>
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-200/80 text-left text-xs uppercase tracking-wide text-slate-500">
+              <tr className="border-b border-line/80 text-left text-xs uppercase tracking-wide text-ink-subtle">
                 <th className="px-4 py-3">Company</th>
                 <th className="px-4 py-3">District</th>
                 <th className="px-4 py-3">Registered</th>
@@ -110,12 +110,12 @@ export default async function AdminPage() {
             </thead>
             <tbody>
               {companies.map((company) => (
-                <tr key={company.id} className="border-b border-zinc-100 last:border-0">
-                  <td className="px-4 py-3 font-medium text-slate-900">
+                <tr key={company.id} className="border-b border-surface-muted last:border-0">
+                  <td className="px-4 py-3 font-medium text-ink">
                     {company.name}
                   </td>
-                  <td className="px-4 py-3 text-slate-600">{company.district}</td>
-                  <td className="px-4 py-3 text-slate-600">
+                  <td className="px-4 py-3 text-ink-muted">{company.district}</td>
+                  <td className="px-4 py-3 text-ink-muted">
                     {formatDate(company.created_at)}
                   </td>
                   <td className="px-4 py-3">
@@ -128,7 +128,7 @@ export default async function AdminPage() {
                       {COMPANY_STATUS_LABELS[company.status]}
                     </span>
                     {company.status === "rejected" && company.rejection_reason && (
-                      <span className="ml-2 text-xs text-slate-500">
+                      <span className="ml-2 text-xs text-ink-subtle">
                         {company.rejection_reason}
                       </span>
                     )}
@@ -137,7 +137,7 @@ export default async function AdminPage() {
               ))}
               {companies.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-4 py-6 text-center text-slate-500">
+                  <td colSpan={4} className="px-4 py-6 text-center text-ink-subtle">
                     No companies registered yet.
                   </td>
                 </tr>

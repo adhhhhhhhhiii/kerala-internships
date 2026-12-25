@@ -26,10 +26,10 @@ export default async function CompanyDashboardPage() {
     return (
       <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
         <div className="card p-8 text-center">
-          <h1 className="text-xl font-bold text-slate-900">
+          <h1 className="text-xl font-bold text-ink">
             Create your company profile
           </h1>
-          <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
+          <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
             Tell students who you are. Our team reviews every company before
             its posts go public â€” usually within a day.
           </p>
@@ -53,7 +53,7 @@ export default async function CompanyDashboardPage() {
     <div className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">{company.name}</h1>
+          <h1 className="text-xl font-bold text-ink">{company.name}</h1>
           <span
             className={cn(
               "badge mt-1",
@@ -78,25 +78,25 @@ export default async function CompanyDashboardPage() {
 
       {/* Status banners */}
       {company.status === "pending" && (
-        <div className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 rounded-md border border-amber-tint bg-amber-tint px-4 py-3 text-sm text-amber-ink">
           Your company is awaiting approval. You can create posts now â€” they
           will become visible to students once an admin approves you.
         </div>
       )}
       {company.status === "rejected" && (
-        <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="mb-4 rounded-md border border-danger-tint bg-danger-tint px-4 py-3 text-sm text-danger-ink">
           <strong>Application rejected.</strong>{" "}
           {company.rejection_reason ?? "Please contact support."}
         </div>
       )}
 
       {/* Posts */}
-      <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">
+      <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink-subtle">
         Your posts ({rows.length})
       </h2>
 
       {rows.length === 0 ? (
-        <div className="card p-8 text-center text-sm text-slate-600">
+        <div className="card p-8 text-center text-sm text-ink-muted">
           No posts yet. Create your first internship to start receiving
           applications.
         </div>
@@ -109,7 +109,7 @@ export default async function CompanyDashboardPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/internships/${post.id}`}
-                      className="font-semibold text-slate-900 hover:text-indigo-600 hover:underline"
+                      className="font-semibold text-ink hover:text-accent hover:underline"
                     >
                       {post.title}
                     </Link>
@@ -117,14 +117,14 @@ export default async function CompanyDashboardPage() {
                       className={cn(
                         "badge",
                         post.status === "open"
-                          ? "bg-green-100 text-green-800"
-                          : "bg-slate-200 text-slate-600",
+                          ? "bg-accent-tint text-accent-hover"
+                          : "bg-line text-ink-muted",
                       )}
                     >
                       {post.status === "open" ? "Open" : "Closed"}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-slate-600">
+                  <p className="mt-1 text-sm text-ink-muted">
                     {post.district}
                     {post.tech_park ? ` Â· ${post.tech_park}` : ""} Â·{" "}
                     {MODE_LABELS[post.mode]} Â· {formatDuration(post.duration_weeks)}{" "}

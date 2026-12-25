@@ -64,7 +64,7 @@ export default async function InternshipDetailPage({
     <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
       <Link
         href="/internships"
-        className="text-sm font-medium text-indigo-600 hover:underline"
+        className="text-sm font-medium text-accent hover:underline"
       >
         ← Back to results
       </Link>
@@ -73,19 +73,19 @@ export default async function InternshipDetailPage({
         {/* Main */}
         <article className="space-y-5">
           <header>
-            <p className="text-sm font-medium text-slate-500">
+            <p className="text-sm font-medium text-ink-subtle">
               <Link
                 href={`/companies/${item.companies.id}`}
-                className="hover:text-indigo-600 hover:underline"
+                className="hover:text-accent hover:underline"
               >
                 {item.companies.name}
               </Link>
             </p>
-            <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
+            <h1 className="mt-1 text-2xl font-extrabold text-ink">
               {item.title}
             </h1>
             {item.status === "closed" && (
-              <p className="mt-2 inline-block rounded bg-slate-200 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-slate-600">
+              <p className="mt-2 inline-block rounded bg-line px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-ink-muted">
                 Closed
               </p>
             )}
@@ -99,32 +99,32 @@ export default async function InternshipDetailPage({
           </header>
 
           <div className="card p-4">
-            <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+            <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-ink-subtle">
               Details
             </h2>
             <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
               <div className="flex justify-between gap-2 sm:block">
-                <dt className="font-medium text-slate-500">Location</dt>
-                <dd className="text-slate-900 sm:mt-0.5">
+                <dt className="font-medium text-ink-subtle">Location</dt>
+                <dd className="text-ink sm:mt-0.5">
                   {item.district}
                   {item.tech_park ? ` · ${item.tech_park}` : ""}
                 </dd>
               </div>
               <div className="flex justify-between gap-2 sm:block">
-                <dt className="font-medium text-slate-500">Mode</dt>
-                <dd className="text-slate-900 sm:mt-0.5">
+                <dt className="font-medium text-ink-subtle">Mode</dt>
+                <dd className="text-ink sm:mt-0.5">
                   {MODE_LABELS[item.mode]}
                 </dd>
               </div>
               <div className="flex justify-between gap-2 sm:block">
-                <dt className="font-medium text-slate-500">Duration</dt>
-                <dd className="text-slate-900 sm:mt-0.5">
+                <dt className="font-medium text-ink-subtle">Duration</dt>
+                <dd className="text-ink sm:mt-0.5">
                   {formatDuration(item.duration_weeks)}
                 </dd>
               </div>
               <div className="flex justify-between gap-2 sm:block">
-                <dt className="font-medium text-slate-500">Apply by</dt>
-                <dd className="text-slate-900 sm:mt-0.5">
+                <dt className="font-medium text-ink-subtle">Apply by</dt>
+                <dd className="text-ink sm:mt-0.5">
                   {formatDate(item.apply_by) ?? "Open until filled"}
                 </dd>
               </div>
@@ -132,24 +132,24 @@ export default async function InternshipDetailPage({
           </div>
 
           <section className="card p-4">
-            <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+            <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-ink-subtle">
               About the role
             </h2>
-            <p className="text-sm leading-6 whitespace-pre-line text-slate-800">
+            <p className="text-sm leading-6 whitespace-pre-line text-ink">
               {item.description}
             </p>
           </section>
 
           {skills.length > 0 && (
             <section>
-              <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+              <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-ink-subtle">
                 Skills
               </h2>
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded bg-slate-200 px-2.5 py-1 text-sm font-medium text-slate-700"
+                    className="rounded bg-line px-2.5 py-1 text-sm font-medium text-ink-muted"
                   >
                     {skill}
                   </span>
@@ -159,16 +159,16 @@ export default async function InternshipDetailPage({
           )}
 
           <section className="card p-4">
-            <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
+            <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-ink-subtle">
               About {item.companies.name}
             </h2>
-            <p className="text-sm leading-6 text-slate-800">
+            <p className="text-sm leading-6 text-ink">
               {item.companies.description}
             </p>
             <div className="mt-3 flex flex-wrap gap-4 text-sm">
               <Link
                 href={`/companies/${item.companies.id}`}
-                className="font-semibold text-indigo-600 hover:underline"
+                className="font-semibold text-accent hover:underline"
               >
                 Company page →
               </Link>
@@ -177,7 +177,7 @@ export default async function InternshipDetailPage({
                   href={item.companies.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-indigo-600 hover:underline"
+                  className="font-semibold text-accent hover:underline"
                 >
                   Visit website ↗
                 </a>
@@ -190,33 +190,33 @@ export default async function InternshipDetailPage({
         <aside className="lg:sticky lg:top-20 lg:self-start">
           <div className="card space-y-3 p-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-slate-500">Pay</span>
+              <span className="text-sm font-medium text-ink-subtle">Pay</span>
               <PaymentBadge
                 paymentType={item.payment_type}
                 amount={item.amount}
               />
             </div>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-slate-500">Duration</span>
-              <span className="font-medium text-slate-900">
+              <span className="text-ink-subtle">Duration</span>
+              <span className="font-medium text-ink">
                 {formatDuration(item.duration_weeks)}
               </span>
             </div>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-slate-500">Mode</span>
-              <span className="font-medium text-slate-900">
+              <span className="text-ink-subtle">Mode</span>
+              <span className="font-medium text-ink">
                 {MODE_LABELS[item.mode]}
               </span>
             </div>
-            <hr className="border-slate-200/80" />
+            <hr className="border-line/80" />
 
             {profile?.role === "student" ? (
               hasApplied ? (
                 <div className="space-y-2 text-center">
-                  <p className="text-sm font-medium text-green-700">
+                  <p className="text-sm font-medium text-accent-hover">
                     ✓ Applied to this internship
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-subtle">
                     {item.status === "closed"
                       ? "This post is now closed — your application is still tracked."
                       : "Track its status any time."}
@@ -226,14 +226,14 @@ export default async function InternshipDetailPage({
                   </Link>
                 </div>
               ) : item.status === "closed" ? (
-                <p className="text-center text-sm text-slate-600">
+                <p className="text-center text-sm text-ink-muted">
                   This internship is no longer accepting applications.
                 </p>
               ) : hasResume ? (
                 <ApplyButton internshipId={item.id} />
               ) : (
                 <div className="space-y-2 text-center">
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-ink-muted">
                     Upload your resume to apply.
                   </p>
                   <Link href="/profile/edit" className="btn-primary w-full">
@@ -242,7 +242,7 @@ export default async function InternshipDetailPage({
                 </div>
               )
             ) : profile ? (
-              <p className="text-center text-sm text-slate-600">
+              <p className="text-center text-sm text-ink-muted">
                 Only student accounts can apply.
               </p>
             ) : (
@@ -250,9 +250,9 @@ export default async function InternshipDetailPage({
                 <Link href="/login" className="btn-primary w-full">
                   Log in to apply
                 </Link>
-                <p className="text-center text-xs text-slate-500">
+                <p className="text-center text-xs text-ink-subtle">
                   New here?{" "}
-                  <Link href="/signup" className="font-medium text-indigo-600">
+                  <Link href="/signup" className="font-medium text-accent">
                     Sign up
                   </Link>
                 </p>

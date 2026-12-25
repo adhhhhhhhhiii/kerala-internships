@@ -21,14 +21,14 @@ export default async function NewInternshipPage() {
     <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
       <Link
         href="/company"
-        className="text-sm font-medium text-indigo-600 hover:underline"
+        className="text-sm font-medium text-accent hover:underline"
       >
         â† Back to dashboard
       </Link>
-      <h1 className="mb-1 mt-2 text-xl font-bold text-slate-900">
+      <h1 className="mb-1 mt-2 text-xl font-bold text-ink">
         New internship post
       </h1>
-      <p className="mb-4 text-sm text-slate-600">
+      <p className="mb-4 text-sm text-ink-muted">
         Posts from unapproved companies stay hidden until an admin approves
         your profile.
       </p>

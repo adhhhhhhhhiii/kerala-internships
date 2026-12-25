@@ -19,10 +19,10 @@ export default async function NewCompanyPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
-      <h1 className="mb-1 text-xl font-bold text-slate-900">
+      <h1 className="mb-1 text-xl font-bold text-ink">
         Create your company profile
       </h1>
-      <p className="mb-4 text-sm text-slate-600">
+      <p className="mb-4 text-sm text-ink-muted">
         Submitted profiles are reviewed by our admin before posts go public.
       </p>
       <div className="card p-5">

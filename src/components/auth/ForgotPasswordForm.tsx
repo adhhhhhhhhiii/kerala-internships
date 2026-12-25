@@ -35,9 +35,9 @@ export function ForgotPasswordForm() {
         {pending ? "Sendingâ€¦" : "Send reset link"}
       </button>
 
-      <p className="text-center text-sm text-slate-600">
+      <p className="text-center text-sm text-ink-muted">
         Remembered it?{" "}
-        <Link href="/login" className="font-medium text-indigo-600 hover:underline">
+        <Link href="/login" className="font-medium text-accent hover:underline">
           Log in
         </Link>
       </p>
