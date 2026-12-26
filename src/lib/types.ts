@@ -1,4 +1,6 @@
 import type {
+  AdLinkType,
+  AdPlacement,
   ApplicationStatus,
   CompanyStatus,
   InternshipStatus,
@@ -91,6 +93,29 @@ export type ApplicationWithInternship = Application & {
     "id" | "title" | "district" | "mode" | "payment_type" | "amount"
   > & { companies: Pick<Company, "id" | "name"> };
 };
+
+/** A sponsored creative, as the public read policy exposes it. */
+export interface Ad {
+  id: string;
+  sponsor_name: string;
+  image_path: string;
+  text: string;
+  link_type: AdLinkType;
+  link: string;
+  placement: AdPlacement;
+  starts_on: string;
+  ends_on: string;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+/** One row of public.ad_stats() — totals for the admin table. */
+export interface AdStats {
+  ad_id: string;
+  views: number;
+  clicks: number;
+}
 
 /** Common shape returned by server actions used with useActionState. */
 export interface ActionState {

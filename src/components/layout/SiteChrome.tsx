@@ -94,6 +94,11 @@ function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/advertise" className="hover:text-ink">
+                  Advertise with us
+                </Link>
+              </li>
+              <li>
                 <Link href="/admin" className="hover:text-ink">
                   Admin review
                 </Link>

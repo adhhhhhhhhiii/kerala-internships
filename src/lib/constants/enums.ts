@@ -63,6 +63,33 @@ export const COMPANY_STATUS_BADGES: Record<CompanyStatus, string> = {
   rejected: "bg-danger-tint text-danger-ink",
 };
 
+// --- advertising -------------------------------------------------------
+
+/** Where an ad is allowed to render. Kept in sync with the ads CHECK. */
+export const AD_PLACEMENTS = [
+  "home_banner",
+  "search_banner",
+  "search_card",
+] as const;
+export type AdPlacement = (typeof AD_PLACEMENTS)[number];
+
+export const AD_PLACEMENT_LABELS: Record<AdPlacement, string> = {
+  home_banner: "Home banner",
+  search_banner: "Search banner",
+  search_card: "Search results card",
+};
+
+export const AD_LINK_TYPES = ["website", "whatsapp"] as const;
+export type AdLinkType = (typeof AD_LINK_TYPES)[number];
+
+export const AD_LINK_LABELS: Record<AdLinkType, string> = {
+  website: "Website",
+  whatsapp: "WhatsApp",
+};
+
+export const AD_EVENT_KINDS = ["view", "click"] as const;
+export type AdEventKind = (typeof AD_EVENT_KINDS)[number];
+
 /** Duration filter ranges, matched against duration_weeks. */
 export const DURATION_OPTIONS = [
   { value: "1-4", label: "1–4 weeks", min: 1, max: 4 },

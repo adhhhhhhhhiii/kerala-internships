@@ -33,6 +33,13 @@ export default async function AdminPage() {
           className="font-medium text-accent hover:underline"
         >
           See the public board →
+        </Link>{" "}
+        ·{" "}
+        <Link
+          href="/admin/ads"
+          className="font-medium text-accent hover:underline"
+        >
+          Manage ads →
         </Link>
       </p>
 

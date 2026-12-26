@@ -21,6 +21,9 @@
  *   8. OAuth (Google) signups: born as an unconfirmed 'student', one
  *      student -> (student|company) claim, then frozen again; admin
  *      and the role_confirmed flag stay unreachable
+ *   9. advertising: only running ads are public, students can neither
+ *      read nor write ads / ad_events / the ads bucket, telemetry is
+ *      de-duplicated and only admins see the totals
  */
 import { execSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
@@ -723,9 +726,251 @@ await test("after claiming student, the role freezes again", async () => {
   assert(error, "a second role change unexpectedly succeeded");
 });
 
+// ---------- 9. advertising ----------
+console.log("\n9. Advertising");
+// A real admin: service role has no auth.uid(), so the role-freeze
+// trigger lets this update through — the same path seed-admin.sql uses.
+const adminUser = await mkUser(`admin-${stamp}@test.local`, "student");
+await admin
+  .from("profiles")
+  .update({ role: "admin" })
+  .eq("id", adminUser.id);
+const adm = await sessionFor(adminUser);
+
+const today = new Date();
+const iso = (d) => d.toISOString().slice(0, 10);
+const shift = (days) => new Date(today.getTime() + days * 86400000);
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+const createdAdIds = [];
+const mkAd = async (overrides = {}) => {
+  const { data, error } = await admin
+    .from("ads")
+    .insert({
+      sponsor_name: `Sponsor ${stamp}`,
+      image_path: `${stamp}.png`,
+      text: "Weekend batches with placement support for Kerala students.",
+      link_type: "website",
+      link: "https://example.com",
+      placement: "home_banner",
+      starts_on: iso(shift(-1)),
+      ends_on: iso(shift(30)),
+      active: true,
+      ...overrides,
+    })
+    .select("id")
+    .single();
+  if (error) throw new Error(`ad: ${error.message}`);
+  createdAdIds.push(data.id);
+  return data.id;
+};
+
+const anonAds = createClient(URL_, ANON, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+
+const liveAd = await mkAd();
+const pausedAd = await mkAd({ active: false });
+const futureAd = await mkAd({ starts_on: iso(shift(7)), ends_on: iso(shift(40)) });
+const pastAd = await mkAd({ starts_on: iso(shift(-60)), ends_on: iso(shift(-30)) });
+const searchAd = await mkAd({ placement: "search_banner" });
+
+await test("anon sees a currently running ad", async () => {
+  const { data } = await anonAds.from("ads").select("id").eq("id", liveAd);
+  assert(data?.length === 1, "live ad invisible to anon");
+});
+
+await test("anon does NOT see a paused ad", async () => {
+  const { data } = await anonAds.from("ads").select("id").eq("id", pausedAd);
+  assert(data?.length === 0, "paused ad leaked to anon");
+});
+
+await test("anon does NOT see an ad whose flight has not started", async () => {
+  const { data } = await anonAds.from("ads").select("id").eq("id", futureAd);
+  assert(data?.length === 0, "not-yet-started ad leaked to anon");
+});
+
+await test("anon does NOT see an ad whose flight has ended", async () => {
+  const { data } = await anonAds.from("ads").select("id").eq("id", pastAd);
+  assert(data?.length === 0, "expired ad leaked to anon");
+});
+
+await test("a student cannot create an ad", async () => {
+  const { error } = await sA.from("ads").insert({
+    sponsor_name: "Sneaky Student Ad",
+    image_path: "evil.png",
+    text: "My own ad, posted without permission.",
+    link_type: "website",
+    link: "https://evil.example",
+    placement: "home_banner",
+    starts_on: iso(shift(-1)),
+    ends_on: iso(shift(10)),
+    active: true,
+  });
+  assert(error, "student created an ad");
+});
+
+await test("a student cannot edit someone else's ad", async () => {
+  const { data, error } = await sA
+    .from("ads")
+    .update({ text: "Hijacked copy" })
+    .eq("id", liveAd)
+    .select("id");
+  assert(error || data?.length === 0, "student edited an ad");
+  const { data: row } = await admin.from("ads").select("text").eq("id", liveAd).single();
+  assert(row?.text !== "Hijacked copy", "ad text was changed by a student");
+});
+
+await test("a student cannot pause or delete an ad", async () => {
+  const { error: pauseErr } = await sA
+    .from("ads")
+    .update({ active: false })
+    .eq("id", liveAd);
+  assert(pauseErr, "student paused an ad");
+  const { error: delErr } = await sA.from("ads").delete().eq("id", liveAd);
+  assert(delErr, "student deleted an ad");
+});
+
+await test("a student cannot read ad_events", async () => {
+  const { data, error } = await sA.from("ad_events").select("id");
+  assert(error || data?.length === 0, "student read ad events");
+});
+
+await test("a student cannot write ad_events directly", async () => {
+  const { error } = await sA.from("ad_events").insert({
+    ad_id: liveAd,
+    kind: "click",
+    visitor_hash: "some-visitor",
+  });
+  assert(error, "student inserted an ad event");
+});
+
+await test("anon cannot write ad_events directly either", async () => {
+  const { error } = await anonAds.from("ad_events").insert({
+    ad_id: liveAd,
+    kind: "view",
+    visitor_hash: "some-visitor",
+  });
+  assert(error, "anon inserted an ad event");
+});
+
+await test("anon cannot read ad_events (counts are admin-only)", async () => {
+  const { data, error } = await anonAds.from("ad_events").select("id");
+  assert(error || data?.length === 0, "anon read ad events");
+});
+
+await test("record_ad_event records a view once and then de-dupes", async () => {
+  const visitor = "visitor-abc";
+  const first = await anonAds.rpc("record_ad_event", {
+    p_ad_id: liveAd,
+    p_kind: "view",
+    p_visitor: visitor,
+  });
+  assert(!first.error, `first record failed: ${first.error?.message}`);
+  assert(first.data === true, "first view was not recorded");
+
+  const second = await anonAds.rpc("record_ad_event", {
+    p_ad_id: liveAd,
+    p_kind: "view",
+    p_visitor: visitor,
+  });
+  assert(second.data === false, "repeat view inside the window was counted");
+
+  const otherKind = await anonAds.rpc("record_ad_event", {
+    p_ad_id: liveAd,
+    p_kind: "click",
+    p_visitor: visitor,
+  });
+  assert(otherKind.data === true, "a click is a different window and must count");
+});
+
+await test("record_ad_event refuses an unknown kind", async () => {
+  const { data } = await anonAds.rpc("record_ad_event", {
+    p_ad_id: liveAd,
+    p_kind: "purchase",
+    p_visitor: "visitor-abc",
+  });
+  assert(data === false, "an unknown event kind was accepted");
+});
+
+await test("record_ad_event refuses an ad that is not running", async () => {
+  const { data } = await anonAds.rpc("record_ad_event", {
+    p_ad_id: pausedAd,
+    p_kind: "view",
+    p_visitor: "visitor-abc",
+  });
+  assert(data === false, "a paused ad accepted an event");
+});
+
+await test("ad_stats returns totals to an admin and nothing to anon", async () => {
+  const { data: forAdmin } = await adm.rpc("ad_stats");
+  const mine = (forAdmin ?? []).find((r) => r.ad_id === liveAd);
+  assert(mine && mine.views >= 1, `admin saw no stats: ${JSON.stringify(forAdmin)}`);
+  assert(mine.clicks >= 1, "click was not counted");
+
+  const { data: forAnon, error } = await anonAds.rpc("ad_stats");
+  assert(error || (forAnon ?? []).length === 0, "anon read ad stats");
+});
+
+await test("only an admin can upload an ad creative", async () => {
+  const path = `${stamp}.png`;
+  const { error: studentErr } = await sA.storage
+    .from("ads")
+    .upload(path, PNG, { contentType: "image/png", upsert: true });
+  assert(studentErr, "student uploaded to the ads bucket");
+
+  const { error: adminErr } = await adm.storage
+    .from("ads")
+    .upload(path, PNG, { contentType: "image/png", upsert: true });
+  assert(!adminErr, `admin upload failed: ${adminErr?.message}`);
+});
+
+await test("the ads bucket rejects a non-image even for an admin", async () => {
+  const { error } = await adm.storage
+    .from("ads")
+    .upload(`${stamp}.pdf`, Buffer.from("%PDF-1.4"), {
+      contentType: "application/pdf",
+      upsert: true,
+    });
+  assert(error, "a PDF was accepted into the ads bucket");
+});
+
+await test("anon can read an ad creative (public bucket)", async () => {
+  const { error } = await anonAds.storage
+    .from("ads")
+    .download(`${stamp}.png`);
+  assert(!error, `anon could not download the creative: ${error?.message}`);
+});
+
+await test("an admin can edit and delete an ad", async () => {
+  const { data: edited, error: editErr } = await adm
+    .from("ads")
+    .update({ text: "Updated by the admin." })
+    .eq("id", liveAd)
+    .select("id");
+  assert(!editErr && edited?.length === 1, `admin edit failed: ${editErr?.message}`);
+
+  const { error: delErr } = await adm.from("ads").delete().eq("id", searchAd);
+  assert(!delErr, `admin delete failed: ${delErr?.message}`);
+});
+
+await test("an admin sees paused and expired ads (so they can manage them)", async () => {
+  const { data } = await adm
+    .from("ads")
+    .select("id")
+    .in("id", [pausedAd, futureAd, pastAd]);
+  assert(data?.length === 3, `admin sees ${data?.length} of 3 non-live ads`);
+});
+
 // ---------- cleanup ----------
 // Leave the local DB as we found it so smoke / manual browsing stay stable.
 await admin.from("internships").delete().in("id", createdPostIds);
+// ad_events cascade with the row; the creative objects do not.
+await admin.from("ads").delete().in("id", createdAdIds);
+await admin.storage.from("ads").remove([`${stamp}.png`, `${stamp}.pdf`]);
 
 // ---------- summary ----------
 console.log(`\n${passed} passed, ${failures.length} failed\n`);

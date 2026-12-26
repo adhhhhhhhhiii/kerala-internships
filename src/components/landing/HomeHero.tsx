@@ -3,6 +3,8 @@ import Image from "next/image";
 import { ArrowRight, Search } from "lucide-react";
 import { createAnonClient } from "@/lib/supabase/anon";
 import { InternshipCard } from "@/components/internship/InternshipCard";
+import { AdBanner } from "@/components/ads/AdBanner";
+import { getAds } from "@/lib/ads";
 import type { InternshipWithCompany } from "@/lib/types";
 
 /**
@@ -72,6 +74,10 @@ export async function HomeHero() {
     ).length;
 
   const latest = open.slice(0, 6);
+
+  // One home banner, drawn at random from the ads currently running.
+  // Renders nothing at all when none are active — no gap, no placeholder.
+  const [homeAd] = await getAds("home_banner", 1);
 
   return (
     <div className="flex flex-col">
@@ -170,6 +176,16 @@ export async function HomeHero() {
           </div>
         </dl>
       </section>
+
+      {/* Sponsored home banner: sits below the search bar and above the
+          list. Guarded so that with no active ad the section is absent
+          entirely rather than an empty box. The hero's pb-8 and the
+          list's pt-8 already provide even spacing on both sides. */}
+      {homeAd && (
+        <section className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <AdBanner ad={homeAd} />
+        </section>
+      )}
 
       {/* Latest open internships */}
       <section className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6 lg:px-8">

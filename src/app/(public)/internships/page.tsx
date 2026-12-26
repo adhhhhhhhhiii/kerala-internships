@@ -1,9 +1,12 @@
-﻿import { Suspense } from "react";
+﻿import { Suspense, Fragment } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { SearchBar } from "@/components/internship/SearchBar";
 import { FilterBar, type FilterValues } from "@/components/internship/FilterBar";
 import { InternshipCard } from "@/components/internship/InternshipCard";
+import { AdBanner } from "@/components/ads/AdBanner";
+import { AdCard } from "@/components/ads/AdCard";
+import { getAds } from "@/lib/ads";
 import { DURATION_OPTIONS } from "@/lib/constants/enums";
 import { sanitizeLike } from "@/lib/utils";
 import type { InternshipWithCompany } from "@/lib/types";
@@ -135,6 +138,12 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
   const showingFrom = total === 0 ? 0 : from + 1;
   const showingTo = Math.min(from + items.length, total);
 
+  // Two slots, two independent draws: a banner above the results and a
+  // single card after the 6th result. Each returns [] when nothing is
+  // running for that placement, so both are skipped without a gap.
+  const [topAd] = await getAds("search_banner", 1);
+  const inlineAd = items.length > 6 ? (await getAds("search_card", 1))[0] : undefined;
+
   return (
     <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
       {/* Filter rail (mobile: collapses above the results) */}
@@ -149,6 +158,12 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
         <div className="mb-3">
           <SearchBar initialQuery={values.q} />
         </div>
+
+        {topAd && (
+          <div className="mb-3">
+            <AdBanner ad={topAd} />
+          </div>
+        )}
 
         <p className="mb-3 text-sm text-ink-muted">
           {total === 1
@@ -178,8 +193,13 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
-            {items.map((item) => (
-              <InternshipCard key={item.id} item={item} />
+            {items.map((item, index) => (
+              <Fragment key={item.id}>
+                <InternshipCard item={item} />
+                {/* One inline slot, after the 6th result — never more
+                    than the two ads per page this page allows. */}
+                {index === 5 && inlineAd && <AdCard ad={inlineAd} />}
+              </Fragment>
             ))}
           </div>
         )}
