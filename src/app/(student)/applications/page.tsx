@@ -67,7 +67,7 @@ export default async function ApplicationsPage() {
                       </p>
                     )}
                     <p className="mt-1 text-sm text-ink-muted">
-                      {post ? `${post.district} Â· ${MODE_LABELS[post.mode]} Â· ` : ""}
+                      {post ? `${post.district} · ${MODE_LABELS[post.mode]} · ` : ""}
                       Applied {formatDate(app.created_at)}
                     </p>
                   </div>

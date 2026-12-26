@@ -71,7 +71,7 @@ export function SignupForm() {
       </div>
 
       <button type="submit" disabled={pending} className="btn-primary w-full">
-        {pending ? "Creating accountâ€¦" : "Create account"}
+        {pending ? "Creating account…" : "Create account"}
       </button>
       </form>
 

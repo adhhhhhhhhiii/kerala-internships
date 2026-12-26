@@ -31,7 +31,7 @@ export default async function CompanyDashboardPage() {
           </h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
             Tell students who you are. Our team reviews every company before
-            its posts go public â€” usually within a day.
+            its posts go public — usually within a day.
           </p>
           <Link href="/company/new" className="btn-primary mt-5 inline-flex">
             Get started
@@ -79,7 +79,7 @@ export default async function CompanyDashboardPage() {
       {/* Status banners */}
       {company.status === "pending" && (
         <div className="mb-4 rounded-md border border-amber-tint bg-amber-tint px-4 py-3 text-sm text-amber-ink">
-          Your company is awaiting approval. You can create posts now â€” they
+          Your company is awaiting approval. You can create posts now — they
           will become visible to students once an admin approves you.
         </div>
       )}
@@ -126,9 +126,9 @@ export default async function CompanyDashboardPage() {
                   </div>
                   <p className="mt-1 text-sm text-ink-muted">
                     {post.district}
-                    {post.tech_park ? ` Â· ${post.tech_park}` : ""} Â·{" "}
-                    {MODE_LABELS[post.mode]} Â· {formatDuration(post.duration_weeks)}{" "}
-                    Â· {post.applications[0]?.count ?? 0} applicant
+                    {post.tech_park ? ` · ${post.tech_park}` : ""} ·{" "}
+                    {MODE_LABELS[post.mode]} · {formatDuration(post.duration_weeks)}{" "}
+                    · {post.applications[0]?.count ?? 0} applicant
                     {(post.applications[0]?.count ?? 0) === 1 ? "" : "s"}
                   </p>
                   <div className="mt-2">

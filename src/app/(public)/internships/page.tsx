@@ -36,7 +36,7 @@ function hrefForPage(page: number, values: FilterValues): string {
 
 /**
  * The page itself never awaits, so the shell (heading + skeleton) is
- * sent immediately. The query streams in behind an inner Suspense â€”
+ * sent immediately. The query streams in behind an inner Suspense —
  * and because there is NO segment-level loading.tsx, sibling routes
  * like /internships/[id] block and can return a real 404 status.
  */
@@ -194,10 +194,10 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 href={hrefForPage(page - 1, values)}
                 className="btn-secondary px-3! py-1.5!"
               >
-                â† Previous
+                ← Previous
               </Link>
             ) : (
-              <span className="text-ink-subtle">â† Previous</span>
+              <span className="text-ink-subtle">← Previous</span>
             )}
             <span className="text-ink-muted">
               Page {page} of {totalPages}
@@ -207,10 +207,10 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 href={hrefForPage(page + 1, values)}
                 className="btn-secondary px-3! py-1.5!"
               >
-                Next â†’
+                Next →
               </Link>
             ) : (
-              <span className="text-ink-subtle">Next â†’</span>
+              <span className="text-ink-subtle">Next →</span>
             )}
           </nav>
         )}

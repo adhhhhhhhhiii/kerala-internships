@@ -22,7 +22,7 @@ export default async function ProfileEditPage() {
         href="/profile"
         className="text-sm font-medium text-accent hover:underline"
       >
-        â† Back to profile
+        ← Back to profile
       </Link>
       <h1 className="mb-4 mt-2 text-xl font-bold text-ink">
         Edit profile

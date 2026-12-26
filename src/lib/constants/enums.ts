@@ -65,8 +65,8 @@ export const COMPANY_STATUS_BADGES: Record<CompanyStatus, string> = {
 
 /** Duration filter ranges, matched against duration_weeks. */
 export const DURATION_OPTIONS = [
-  { value: "1-4", label: "1â€“4 weeks", min: 1, max: 4 },
-  { value: "5-12", label: "5â€“12 weeks", min: 5, max: 12 },
+  { value: "1-4", label: "1–4 weeks", min: 1, max: 4 },
+  { value: "5-12", label: "5–12 weeks", min: 5, max: 12 },
   { value: "13+", label: "13+ weeks", min: 13, max: 52 },
 ] as const;
 

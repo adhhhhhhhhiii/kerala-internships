@@ -40,7 +40,7 @@ export default async function ProfilePage() {
             <div>
               <dt className="text-ink-subtle">Email</dt>
               <dd className="font-medium text-ink">
-                {user?.email ?? "â€”"}
+                {user?.email ?? "—"}
               </dd>
             </div>
           </dl>
@@ -52,32 +52,32 @@ export default async function ProfilePage() {
           </h2>
           {!student?.college && !student?.course && skills.length === 0 ? (
             <p className="text-sm text-ink-muted">
-              Your profile is empty â€” fill it in so companies see who you are.
+              Your profile is empty — fill it in so companies see who you are.
             </p>
           ) : (
             <dl className="grid gap-2 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-ink-subtle">College</dt>
                 <dd className="font-medium text-ink">
-                  {student?.college ?? "â€”"}
+                  {student?.college ?? "—"}
                 </dd>
               </div>
               <div>
                 <dt className="text-ink-subtle">Course</dt>
                 <dd className="font-medium text-ink">
-                  {student?.course ?? "â€”"}
+                  {student?.course ?? "—"}
                 </dd>
               </div>
               <div>
                 <dt className="text-ink-subtle">Graduating</dt>
                 <dd className="font-medium text-ink">
-                  {student?.graduation_year ?? "â€”"}
+                  {student?.graduation_year ?? "—"}
                 </dd>
               </div>
               <div>
                 <dt className="text-ink-subtle">District</dt>
                 <dd className="font-medium text-ink">
-                  {student?.district ?? "â€”"}
+                  {student?.district ?? "—"}
                 </dd>
               </div>
               {skills.length > 0 && (
@@ -117,13 +117,13 @@ export default async function ProfilePage() {
           </h2>
           {student?.resume_path ? (
             <p className="text-sm text-accent-hover">
-              âœ“ <span className="font-medium">{student.resume_name}</span> on
+              ✓ <span className="font-medium">{student.resume_name}</span> on
               file. Only you and companies you apply to can access it.
             </p>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm text-ink-muted">
-                No resume uploaded yet â€” you need one to apply.
+                No resume uploaded yet — you need one to apply.
               </p>
               <Link href="/profile/edit" className="btn-secondary">
                 Upload now

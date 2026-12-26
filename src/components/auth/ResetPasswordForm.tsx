@@ -51,7 +51,7 @@ export function ResetPasswordForm() {
       </div>
 
       <button type="submit" disabled={pending} className="btn-primary w-full">
-        {pending ? "Savingâ€¦" : "Set new password"}
+        {pending ? "Saving…" : "Set new password"}
       </button>
 
       <p className="text-center text-sm text-ink-muted">

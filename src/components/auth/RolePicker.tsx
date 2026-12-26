@@ -25,7 +25,7 @@ export function RolePicker({
 }) {
   return (
     <fieldset>
-      <legend className="label">I am aâ€¦</legend>
+      <legend className="label">I am a…</legend>
       <div className="grid grid-cols-2 gap-2">
         {OPTIONS.map((option) => (
           <label

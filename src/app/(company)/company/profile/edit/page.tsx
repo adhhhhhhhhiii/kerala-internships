@@ -26,7 +26,7 @@ export default async function EditCompanyPage() {
         href="/company"
         className="text-sm font-medium text-accent hover:underline"
       >
-        â† Back to dashboard
+        ← Back to dashboard
       </Link>
       <h1 className="mb-4 mt-2 text-xl font-bold text-ink">
         Edit company profile

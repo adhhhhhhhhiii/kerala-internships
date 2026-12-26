@@ -28,7 +28,7 @@ export function InternshipCard({ item }: { item: InternshipWithCompany }) {
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-ink-muted">
         <span>
           {item.district}
-          {item.tech_park ? ` Â· ${item.tech_park}` : ""}
+          {item.tech_park ? ` · ${item.tech_park}` : ""}
         </span>
         <span>{MODE_LABELS[item.mode]}</span>
         <span>{formatDuration(item.duration_weeks)}</span>

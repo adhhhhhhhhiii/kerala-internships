@@ -32,7 +32,7 @@ export default async function AdminPage() {
           href="/internships"
           className="font-medium text-accent hover:underline"
         >
-          See the public board â†’
+          See the public board →
         </Link>
       </p>
 
@@ -44,7 +44,7 @@ export default async function AdminPage() {
 
         {pending.length === 0 ? (
           <div className="card p-6 text-center text-sm text-ink-muted">
-            Nothing waiting for review. ðŸŽ‰
+            Nothing waiting for review. 🎉
           </div>
         ) : (
           <ul className="space-y-3">
@@ -67,7 +67,7 @@ export default async function AdminPage() {
                     </div>
                     <p className="mt-1 text-sm text-ink-muted">
                       {company.district}
-                      {company.tech_park ? ` Â· ${company.tech_park}` : ""} Â·
+                      {company.tech_park ? ` · ${company.tech_park}` : ""} ·
                       registered {formatDate(company.created_at)}
                     </p>
                     {company.website && (
@@ -77,7 +77,7 @@ export default async function AdminPage() {
                         rel="noopener noreferrer"
                         className="mt-1 block text-sm font-medium text-accent hover:underline"
                       >
-                        {company.website.replace(/^https?:\/\//, "")} â†—
+                        {company.website.replace(/^https?:\/\//, "")} ↗
                       </a>
                     )}
                     <p className="mt-2 line-clamp-3 text-sm text-ink-muted">

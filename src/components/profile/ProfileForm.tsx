@@ -157,7 +157,7 @@ export function ProfileForm({
       </div>
 
       <button type="submit" disabled={pending} className="btn-primary">
-        {pending ? "Savingâ€¦" : "Save profile"}
+        {pending ? "Saving…" : "Save profile"}
       </button>
     </form>
   );

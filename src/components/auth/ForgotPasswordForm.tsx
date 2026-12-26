@@ -32,7 +32,7 @@ export function ForgotPasswordForm() {
       </div>
 
       <button type="submit" disabled={pending} className="btn-primary w-full">
-        {pending ? "Sendingâ€¦" : "Send reset link"}
+        {pending ? "Sending…" : "Send reset link"}
       </button>
 
       <p className="text-center text-sm text-ink-muted">
