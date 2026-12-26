@@ -44,7 +44,7 @@ function LogoMark() {
 export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-canvas/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6 md:gap-8 lg:px-8">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-bold tracking-[-0.03em] text-ink"

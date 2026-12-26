@@ -110,6 +110,19 @@ export function HeaderAuth() {
 
   return (
     <>
+      {/* Mobile trigger. Sits first in the flex row (and is ordered ahead of
+          the wordmark) so the bars land top-left on small screens; hidden
+          from md up, where the centred nav takes over. */}
+      <button
+        type="button"
+        onClick={() => setMenuOpen((prev) => !prev)}
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={menuOpen}
+        className="order-first inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-surface-muted md:hidden"
+      >
+        {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+      </button>
+
       {/* Zone 2: primary navigation */}
       <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
         {items.map((item) => (
@@ -124,8 +137,12 @@ export function HeaderAuth() {
         ))}
       </nav>
 
-      {/* Zone 3: one primary action + mobile trigger */}
-      <div className="flex shrink-0 items-center gap-2">
+      {/* Zone 3: one primary action. ml-auto pins it to the right edge on
+          mobile — auto margins override justify-between, which is what stops
+          the wordmark from being centred between the bars and this zone.
+          Reset at md so the desktop row can go back to justify-between and
+          keep the nav centred. */}
+      <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
         {profile ? (
           <form action={signOut} className="hidden sm:block">
             <button
@@ -145,16 +162,6 @@ export function HeaderAuth() {
         )}
 
         <span className="hidden md:inline-flex">{accountButton}</span>
-
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-surface-muted md:hidden"
-        >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
 
       {/* Mobile drawer */}
